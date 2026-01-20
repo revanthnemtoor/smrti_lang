@@ -1,0 +1,16 @@
+सूत्र मुख्य:
+    man arr: avyuha[int: 3] = [10, 20, 30]।
+    
+    "Initial Value at 0:"-m vada।
+    arr[0] vada।
+    
+    "Setting index 1 to 50..."-m vada।
+    arr[1] = 50।
+    
+    "Value at 1:"-m vada।
+    arr[1] vada।
+    
+    "Summing..."-m vada।
+    man sum = arr[0] + arr[1] + arr[2]।
+    sum vada।
+इति

@@ -1,0 +1,111 @@
+sutra Mukhyam() {
+    vada "Testing SIMD Operations (AVX2)...";
+    
+    // Allocate arrays (32 bytes aligned by avyuha_navam)
+    // 8 elements = 64 bytes (2 chunks of 4)
+    man count: Ank = 8;
+    man a: Reference = avyuha_navam(count);
+    man b: Reference = avyuha_navam(count);
+    man c: Reference = avyuha_navam(count);
+
+    // Initialize arrays
+    // A = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]
+    // B = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0]
+    man i: Ank = 0;
+    yavat i < count {
+        // We need to be careful with float conversions if implicit casting isn't robust for expressions
+        // Using simple assignments
+        man val_a: Dashansh = i + 1.0;
+        man val_b: Dashansh = val_a * 0.5;
+        
+        a[i] = val_a;
+        b[i] = val_b;
+        i = i + 1;
+    }
+
+    // 1. Test Vector Subtraction
+    vada "1. Testing Vector Subtraction (A - B)...";
+    avyuha_viyoga_dashansh(a, b, count); 
+    // Now A should be [0.5, 1.0, 1.5, ...] (Since A = A - B)
+    
+    man err_sub: Ank = 0;
+    i = 0;
+    yavat i < count {
+        man expected: Dashansh = (i + 1.0) * 0.5;
+        man actual: Dashansh = a[i];
+        
+        // Simple epsilon check
+        man diff: Dashansh = actual - expected;
+        yadi diff < 0.0 { diff = 0.0 - diff; }
+        
+        yadi diff > 0.0001 {
+            vada "Error at index:";
+            vada i;
+            vada "Expected:";
+            vada expected;
+            vada "Actual:";
+            vada actual;
+            err_sub = 1;
+        }
+        i = i + 1;
+    }
+    yadi err_sub == 0 { "Subtraction OK." vada; } anyatha { "Subtraction FAILED." vada; }
+
+
+    // Reset A for Multiplication test
+    // A = [2.0, 2.0, 2.0, 2.0, ...]
+    // B = [3.0, 3.0, 3.0, 3.0, ...]
+    i = 0;
+    yavat i < count {
+        a[i] = 2.0;
+        b[i] = 3.0;
+        i = i + 1;
+    }
+
+    // 2. Test Vector Multiplication
+    vada "2. Testing Vector Multiplication (A * B)...";
+    avyuha_gunana_dashansh(a, b, count);
+    // A should be [6.0, 6.0, ...]
+
+    man err_mul: Ank = 0;
+    i = 0;
+    yavat i < count {
+        man actual: Dashansh = a[i];
+        yadi actual != 6.0 {
+            vada "Error at index:";
+            vada i;
+            vada actual;
+            err_mul = 1;
+        }
+        i = i + 1;
+    }
+    yadi err_mul == 0 { "Multiplication OK." vada; } anyatha { "Multiplication FAILED." vada; }
+
+    // 3. Test Vector Dot Product
+    vada "3. Testing Vector Dot Product (A . B)...";
+    // A is now [6.0, 6.0 ... 6.0] (8 times)
+    // B is [3.0, 3.0 ... 3.0] (8 times)
+    // Dot = sum(6.0 * 3.0) * 8 = 18.0 * 8 = 144.0
+    
+    // Reset inputs for clarity
+    i = 0;
+    yavat i < count {
+        a[i] = 2.0;
+        b[i] = 5.0;
+        i = i + 1;
+    }
+    // Dot = sum(2.0 * 5.0) * 8 = 10.0 * 8 = 80.0
+
+    man dot_res: Dashansh = avyuha_indu_gunana(a, b, count);
+    vada "Dot Result:";
+    vada dot_res;
+
+    man diff_dot: Dashansh = dot_res - 80.0;
+    yadi diff_dot < 0.0 { diff_dot = 0.0 - diff_dot; }
+
+    yadi diff_dot < 0.0001 {
+        "Dot Product OK." vada;
+    } anyatha {
+        "Dot Product FAILED." vada;
+    }
+}

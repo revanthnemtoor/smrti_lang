@@ -1,0 +1,225 @@
+
+आयात "lib/prelude.smrti" ।
+आयात "smrti_compiler/token.smrti" ।
+
+// ----------------------
+// Lexer Struct
+// ----------------------
+sanrachana Lexer {
+    source: Str,
+    src_len: Ank,
+    pos: Ank,
+    line: Ank
+}
+
+// ----------------------
+// Helper Functions
+// ----------------------
+
+sutra is_digit(c: Ank) -> Ank {
+    yadi c >= 48 { // '0'
+        yadi c <= 57 { // '9'
+            pratyaya 1;
+        }
+    }
+    pratyaya 0;
+}
+
+sutra is_alpha(c: Ank) -> Ank {
+    yadi c >= 65 { // 'A'
+        yadi c <= 90 { // 'Z'
+            pratyaya 1;
+        }
+    }
+    yadi c >= 97 { // 'a'
+        yadi c <= 122 { // 'z'
+            pratyaya 1;
+        }
+    }
+    yadi c == 95 { // '_'
+        pratyaya 1;
+    }
+    pratyaya 0;
+}
+
+// ----------------------
+// Lexer Methods
+// ----------------------
+
+sutra Lexer_init(l: Reference<Lexer>, source: Str) {
+    // "Lexer_init called" vada;
+    l.source = source;
+    l.src_len = strlen(source);
+    l.pos = 0;
+    l.line = 1;
+}
+
+sutra Lexer_is_at_end(l: Reference<Lexer>) -> Ank {
+    yadi l.pos >= l.src_len {
+        pratyaya 1;
+    }
+    pratyaya 0;
+}
+
+sutra Lexer_advance(l: Reference<Lexer>) -> Ank {
+    yadi Lexer_is_at_end(l) == 1 {
+        pratyaya 0;
+    }
+    
+    man p: Ank = l.pos;
+    man c: Ank = byte_read(l.source, p);
+    l.pos = p + 1;
+    pratyaya c;
+}
+
+sutra Lexer_peek(l: Reference<Lexer>) -> Ank {
+    yadi Lexer_is_at_end(l) == 1 {
+        pratyaya 0;
+    }
+    pratyaya byte_read(l.source, l.pos);
+}
+
+sutra Lexer_skip_whitespace(l: Reference<Lexer>) {
+    man loop: Ank = 1;
+    yavat loop == 1 {
+        man c: Ank = Lexer_peek(l);
+        yadi c == 32 { // ' '
+            Lexer_advance(l);
+        } anyatha {
+            yadi c == 10 { // '\n'
+                l.line = l.line + 1;
+                Lexer_advance(l);
+            } anyatha {
+                yadi c == 13 { // '\r'
+                    Lexer_advance(l);
+                } anyatha {
+                    yadi c == 9 { // '\t'
+                        Lexer_advance(l);
+                    } anyatha {
+                        loop = 0;
+                    }
+                }
+            }
+        }
+    }
+}
+
+sutra Lexer_next_token(l: Reference<Lexer>, t: Reference<Token>) {
+    Lexer_skip_whitespace(l);
+    
+    yadi Lexer_is_at_end(l) == 1 {
+        t.type = TokEOF; t.line = l.line; t.start = l.pos; t.len = 0;
+        pratyaya;
+    }
+    
+    man start: Ank = l.pos;
+    man c: Ank = Lexer_advance(l);
+    
+    // Single Char Tokens using Global Constants
+    yadi c == 40 { 
+        t.type = TokLParen; t.line = l.line; t.start = start; t.len = 1;
+        pratyaya; 
+    } 
+    yadi c == 41 { 
+        t.type = TokRParen; t.line = l.line; t.start = start; t.len = 1; 
+        pratyaya; 
+    } 
+    yadi c == 123 { 
+        t.type = TokLBrace; t.line = l.line; t.start = start; t.len = 1; 
+        pratyaya; 
+    } 
+    yadi c == 125 { 
+        t.type = TokRBrace; t.line = l.line; t.start = start; t.len = 1; 
+        pratyaya; 
+    } 
+    yadi c == 58 { 
+        t.type = TokColon; t.line = l.line; t.start = start; t.len = 1; 
+        pratyaya; 
+    } 
+    yadi c == 59 { 
+        t.type = TokSemiColon; t.line = l.line; t.start = start; t.len = 1; 
+        pratyaya; 
+    } 
+    yadi c == 44 { 
+        t.type = TokComma; t.line = l.line; t.start = start; t.len = 1; 
+        pratyaya; 
+    } 
+    yadi c == 43 { 
+        t.type = TokPlus; t.line = l.line; t.start = start; t.len = 1; 
+        pratyaya; 
+    } 
+    yadi c == 45 { 
+        t.type = TokMinus; t.line = l.line; t.start = start; t.len = 1; 
+        pratyaya; 
+    } 
+    yadi c == 42 { 
+        t.type = TokStar; t.line = l.line; t.start = start; t.len = 1; 
+        pratyaya; 
+    } 
+    yadi c == 47 { 
+        t.type = TokSlash; t.line = l.line; t.start = start; t.len = 1; 
+        pratyaya; 
+    } 
+    yadi c == 61 { 
+        yadi Lexer_peek(l) == 61 { // ==
+            Lexer_advance(l);
+            t.type = TokEqEq; t.line = l.line; t.start = start; t.len = 2;
+        } anyatha {
+            t.type = TokEq; t.line = l.line; t.start = start; t.len = 1; 
+        }
+        pratyaya; 
+    }
+    yadi c == 33 { // !
+        yadi Lexer_peek(l) == 61 { // !=
+            Lexer_advance(l);
+            t.type = TokBangEq; t.line = l.line; t.start = start; t.len = 2;
+            pratyaya;
+        }
+    }
+    
+    // Identifiers (Start with alpha or _)
+    yadi is_alpha(c) == 1 {
+        yavat is_alpha(Lexer_peek(l)) == 1 {
+            Lexer_advance(l);
+        }
+        yavat is_digit(Lexer_peek(l)) == 1 {
+             Lexer_advance(l);
+             yavat is_alpha(Lexer_peek(l)) == 1 {
+                 Lexer_advance(l);
+             }
+        }
+        
+        man len: Ank = l.pos - start;
+        t.type = TokIdentifier; t.line = l.line; t.start = start; t.len = len;
+        pratyaya;
+    }
+    
+    // Numbers
+    yadi is_digit(c) == 1 {
+        yavat is_digit(Lexer_peek(l)) == 1 {
+            Lexer_advance(l);
+        }
+        man len: Ank = l.pos - start;
+        t.type = TokIntLit; t.line = l.line; t.start = start; t.len = len;
+        pratyaya;
+    }
+    
+    // Unknown
+    t.type = TokUnknown; t.line = l.line; t.start = start; t.len = 1;
+}
+
+sutra Lexer_copy_token_string(l: Reference<Lexer>, t: Reference<Token>) -> Str {
+    man length: Ank = t.len;
+    man buf: Reference<Ank> = alloc_zero(length / 8 + 2);
+    buf[0] = length;
+    
+    man res: Str = &buf[1];
+    man i: Ank = 0;
+    yavat i < length {
+        man c: Ank = byte_read(l.source, t.start + i);
+        byte_write(res, i, c);
+        i = i + 1;
+    }
+    byte_write(res, length, 0); // Null terminator
+    pratyaya res;
+}

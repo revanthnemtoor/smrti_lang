@@ -1,0 +1,27 @@
+// Deep Reference Chain (Sambandha Test)
+sutra level3(ptr: Ank-asya):
+    // Modify the final value
+    ptr = ptr + 100;
+iti
+
+sutra level2(ptr: Ank-asya):
+    // Pass reference down
+    ptr-asya level3;
+iti
+
+sutra level1(ptr: Ank-asya):
+    // Pass reference down
+    ptr-asya level2;
+iti
+
+sutra Mukhyam:
+    man val = 50;
+    "Original Value: "-m vada;
+    val vada;
+    
+    // Deep call chain
+    val-asya level1;
+    
+    "Final Value (Expect 150): "-m vada;
+    val vada;
+iti

@@ -1,0 +1,11 @@
+
+sutra Mukhyam() {
+    vada "Starting Panic Test...";
+    
+    man arr: khanda[Ank:5] = [0, 1, 2, 3, 4];
+    
+    vada "Accessing index 5 (OOB)...";
+    man val: Ank = arr[5]; // Should panic
+    
+    vada "Should not reach here!";
+}

@@ -1,0 +1,45 @@
+// Matrix Multiplication 3x3 using 1D indexing
+sutra mat_mul(res: khanda[Ank:9]-asya, m1: khanda[Ank:9]-asya, m2: khanda[Ank:9]-asya):
+    man i = 0;
+    man j = 0;
+    man k = 0;
+    
+    yavat i < 3 {
+        j = 0;
+        yavat j < 3 {
+            man sum = 0;
+            k = 0;
+            yavat k < 3 {
+                // index = row * 3 + col
+                man a_val = m1[i * 3 + k];
+                man b_val = m2[k * 3 + j];
+                sum = sum + (a_val * b_val);
+                k = k + 1;
+            }
+            res[i * 3 + j] = sum;
+            j = j + 1;
+        }
+        i = i + 1;
+    }
+iti
+
+sutra Mukhyam:
+    man A = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+    man B = [1, 0, 0, 0, 1, 0, 0, 0, 1]; // Identity
+    man C = [0, 0, 0, 0, 0, 0, 0, 0, 0]; 
+    
+    "Matrix Multiplication (3x3)..."-m vada;
+    
+    // Panini Sentence Reordered Test
+    // res -> Acc (-m)
+    // m1 -> Instr (-ena)
+    // m2 -> Abl (-at)
+    C-asya-m A-asya-ena B-asya-at mat_mul;
+    
+    "Result C[0] (Expect 1): "-m vada;
+    C[0] vada;
+    "Result C[4] (Expect 5): "-m vada;
+    C[4] vada;
+    "Result C[8] (Expect 9): "-m vada;
+    C[8] vada;
+iti

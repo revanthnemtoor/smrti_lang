@@ -1,0 +1,87 @@
+sutra Mukhyam() {
+    man width: Ank = 800;
+    man height: Ank = 800;
+    man max_iter: Ank = 100;
+
+    "Optimizing Mandelbrot (Binary P6 + Buffered I/O)..." vada;
+
+    man fd: Ank = file_open("mandel_opt.ppm", 577, 420); // O_WRONLY | O_CREAT | O_TRUNC
+    yadi fd < 0 {
+        "Error opening file!" vada;
+        pratyaya;
+    }
+
+    // P6 header: P6\n800 800\n255\n
+    file_write(fd, "P6\n800 800\n255\n", 15);
+
+    // Row buffer: 800 * 3 bytes = 2400 bytes.
+    // avyuha_navam allocations are in 8-byte units. 2400 / 8 = 300 units.
+    man row_buffer: Reference = avyuha_navam(300);
+
+    // Precompute CX table (800 floats)
+    man cx_table: Reference = avyuha_navam(800);
+    man ix: Ank = 0;
+    yavat ix < width {
+        man val: Dashansh = (ix - 400) / 200.0;
+        cx_table[ix] = val;
+        ix = ix + 1;
+    }
+
+    // Precompute CY table (800 floats)
+    man cy_table: Reference = avyuha_navam(800);
+    man iy: Ank = 0;
+    yavat iy < height {
+        man val: Dashansh = (iy - 400) / 200.0;
+        cy_table[iy] = val;
+        iy = iy + 1;
+    }
+
+    man y: Ank = 0;
+    yavat y < height {
+        man x: Ank = 0;
+        man cy: Dashansh = cy_table[y];
+
+        yavat x < width {
+            man cx: Dashansh = cx_table[x];
+            man zx: Dashansh = 0.0;
+            man zy: Dashansh = 0.0;
+            man i: Ank = 0;
+
+            yavat i < max_iter {
+                man zx2: Dashansh = zx * zx;
+                man zy2: Dashansh = zy * zy;
+                
+                yadi zx2 + zy2 > 4.0 {
+                    viram;
+                }
+
+                man next_zx: Dashansh = zx2 - zy2 + cx;
+                zy = 2.0 * zx * zy + cy;
+                zx = next_zx;
+                i = i + 1;
+            }
+
+            // Write to row buffer (3 bytes per pixel)
+            man offset: Ank = x * 3;
+            yadi i == max_iter {
+                // Black
+                byte_write(row_buffer, offset, 0);
+                byte_write(row_buffer, offset + 1, 0);
+                byte_write(row_buffer, offset + 2, 0);
+            } anyatha {
+                // White
+                byte_write(row_buffer, offset, 255);
+                byte_write(row_buffer, offset + 1, 255);
+                byte_write(row_buffer, offset + 2, 255);
+            }
+
+            x = x + 1;
+        }
+        // Flush the entire row to file (1 syscall per row instead of 800)
+        file_write(fd, row_buffer, 2400);
+        y = y + 1;
+    }
+
+    file_close(fd);
+    "Success! Output: mandel_opt.ppm" vada;
+}

@@ -1,0 +1,82 @@
+// Coin Change Problem: Minimum coins to make a sum
+// Demonstrates array passing, recursion, and fixed-size limitations.
+
+// Function to find minimum of two numbers
+sutra min_val(a: Ank, b: Ank) -> Ank:
+    yadi a < b {
+        a pratyaya;
+    } anyatha {
+        b pratyaya;
+    }
+iti
+
+// Recursive function with memoization
+// target: Amount left to make
+// cache: Memoization array (size 100 fixed)
+// coins: Array of coin denominations (size 4 fixed: 1, 5, 10, 25)
+sutra min_coins(target: Ank, cache: khanda[Ank:100]-asya, coins: khanda[Ank:4]-asya) -> Ank:
+    // Base case: 0 requires 0 coins
+    yadi target == 0 {
+        0 pratyaya;
+    }
+
+    // Base case: Negative target is impossible (return Infinity)
+    yadi target < 0 {
+        10000 pratyaya;
+    }
+
+    // Check Cache
+    man cached_val = cache[target];
+    man not_visited = 0 - 1;
+
+    yadi cached_val != not_visited {
+         cached_val pratyaya;
+    }
+
+    man res = 10000; // Infinity
+
+    man i = 0;
+    yavat i < 4 {
+        man coin = coins[i];
+        man rem = target - coin;
+
+        yadi rem >= 0 {
+             man sub_res = min_coins(rem, cache, coins);
+             yadi sub_res != 10000 {
+                 res = min_val(res, sub_res + 1);
+             }
+        }
+
+        i = i + 1;
+    }
+
+    cache[target] = res;
+    res pratyaya;
+iti
+
+sutra Mukhyam:
+    // Setup Coins: 1, 5, 10, 25
+    man coins: khanda[Ank:4] = [1, 5, 10, 25];
+
+    // Setup Cache for Target (Initialized to -1)
+    man cache: khanda[Ank:100] = [0-1; 100];
+
+    man target = 67;
+    "Target: " vada;
+    target vada;
+
+    man result = min_coins(target, cache-asya, coins-asya);
+    "Minimum coins needed: " vada;
+    result vada;
+
+    // Another test case
+    man target2 = 30;
+    "Target: " vada;
+    target2 vada;
+
+    // Note: Cache is reused, so results are memoized from previous run if applicable.
+    // Ideally we should reset cache, but for this demo, 30 < 67 so it might be populated or re-calculated.
+    man result2 = min_coins(target2, cache-asya, coins-asya);
+    "Minimum coins needed: " vada;
+    result2 vada;
+iti

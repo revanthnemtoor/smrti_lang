@@ -1,0 +1,39 @@
+
+sutra Mukhyam() {
+    vada "Testing File I/O...";
+    
+    // 1. Open for Write (O_WRONLY=1 | O_CREAT=64 | O_TRUNC=512 = 577)
+    // Mode 0644 = 420
+    man fd_write: Ank = file_open("test_file.txt", 577, 420);
+    
+    vada "File Opened for Write. FD:";
+    vada fd_write;
+    
+    // 2. Write to file
+    man msg: Str = "Hello File System!\n";
+    file_write(fd_write, msg, 19); 
+    
+    // 3. Close
+    file_close(fd_write);
+    vada "File Written and Closed.";
+    
+    // 4. Open for Read (O_RDONLY=0)
+    man fd_read: Ank = file_open("test_file.txt", 0, 0);
+    vada "File Opened for Read. FD:";
+    vada fd_read;
+    
+    // 5. Read into Buffer
+    // 10 integers = 80 bytes space
+    man buf: khanda[Ank:10] = [0; 10];
+    
+    man bytes_read: Ank = file_read(fd_read, buf, 19);
+    vada "Bytes Read:";
+    vada bytes_read;
+    
+    // 6. Write to STDOUT (1) to verify content
+    file_write(1, buf, bytes_read);
+    
+    // 7. Close
+    file_close(fd_read);
+    vada "Test Complete.";
+}

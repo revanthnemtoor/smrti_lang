@@ -1,0 +1,60 @@
+sutra Mukhyam() {
+    man width: Ank = 800;
+    man height: Ank = 800;
+    man max_iter: Ank = 100;
+
+    "Generating Floating Point Mandelbrot (800x800)..." vada;
+
+    man fd: Ank = file_open("mandel.ppm", 577, 420); // O_WRONLY | O_CREAT | O_TRUNC
+    yadi fd < 0 {
+        "Error opening file!" vada;
+        pratyaya;
+    }
+
+    // Write PPM Header
+    file_write(fd, "P3\n800 800\n255\n", 15);
+
+    man y: Ank = 0;
+    yavat y < height {
+        man x: Ank = 0;
+        yavat x < width {
+            // Map x, y to kompleks plane
+            // cx = (x - 400) / 200.0
+            // cy = (y - 400) / 200.0
+            man cx: Dashansh = (x - 400) / 200.0;
+            man cy: Dashansh = (y - 400) / 200.0;
+
+            man zx: Dashansh = 0.0;
+            man zy: Dashansh = 0.0;
+            man i: Ank = 0;
+
+            yavat i < max_iter {
+                man zx2: Dashansh = zx * zx;
+                man zy2: Dashansh = zy * zy;
+                
+                yadi zx2 + zy2 > 4.0 {
+                    viram;
+                }
+
+                man next_zx: Dashansh = zx2 - zy2 + cx;
+                zy = 2.0 * zx * zy + cy;
+                zx = next_zx;
+                i = i + 1;
+            }
+
+            // Coloring logic (simplified to B/W for speed in file write)
+            yadi i == max_iter {
+                file_write(fd, "0 0 0 ", 6);
+            } anyatha {
+                file_write(fd, "255 255 255 ", 12);
+            }
+
+            x = x + 1;
+        }
+        file_write(fd, "\n", 1);
+        y = y + 1;
+    }
+
+    file_close(fd);
+    "Success! Output: mandel.ppm" vada;
+}

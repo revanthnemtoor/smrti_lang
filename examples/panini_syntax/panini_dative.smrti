@@ -1,0 +1,30 @@
+// Dative Return Test
+sutra identity(x):
+    x pratyaya;
+iti
+
+sutra sum(a, b):
+    a + b pratyaya;
+iti
+
+sutra Mukhyam:
+    // 1. Simple Assignment using Dative (-aya)
+    // val = identity(10)
+    man val = 0;
+    10-m val-aya identity;
+    "Val (10): "-m vada;
+    val vada;
+    
+    // 2. Sum with Dative
+    // res = sum(20, 30)
+    man res = 0;
+    20-m 30-ena res-aya sum;
+    "Res (50): "-m vada;
+    res vada;
+    
+    // 3. Devanagari Dative (-आय)
+    man d_res = 0;
+    100-m d_res-आय identity;
+    "Devanagari (100): "-m vada;
+    d_res vada;
+iti

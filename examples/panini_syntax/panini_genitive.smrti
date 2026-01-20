@@ -1,0 +1,29 @@
+// Genitive (Shashti) Member Access Test
+
+sanrachana Bindu {
+    x: ank,
+    y: ank
+}
+
+sutra Mukhyam:
+    man p = Bindu(10, 20);
+    
+    // Test 1: Standard Dot Access (Control)
+    "Control (10): "-m vada;
+    p.x vada;
+    
+    // Test 2: Genitive Access (-asya)
+    "Genitive (10): "-m vada;
+    p-asya x vada;
+    
+    // Test 3: Genitive Access (-sya suffix variation if accepted by lexer/parser logic)
+    // "Genitive 2 (20): "-m vada;
+    // p-sya y vada; 
+    
+    // Test 4: Nested Genitive? (Requires logic check: (p-asya center)-asya x)
+    // Not testing nested yet.
+    
+    // Test 5: Devanagari (-स्य)
+    "Devanagari (20): "-m vada;
+    p-स्य y vada;
+iti

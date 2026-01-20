@@ -1,0 +1,11 @@
+
+sutra Mukhyam() {
+    vada "Parent: Start";
+    
+    saha:
+       vada "Child 1: Hello from Thread!";
+       vada "Child 2: Hello from Thread!";
+    iti;
+    
+    vada "Parent: End (All threads joined)";
+}

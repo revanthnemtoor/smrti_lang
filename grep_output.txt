@@ -1,0 +1,420 @@
+DEBUG: parse_base_type token: TypeDashansh
+DEBUG: parse_base_type token: TypeDashansh
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Str")
+DEBUG: parse_base_type token: TypeDashansh
+DEBUG: parse_base_type token: TypeDashansh
+DEBUG: parse_base_type token: TypeDashansh
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeDashansh
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Str")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Str")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Lexer")
+DEBUG: parse_base_type token: Identifier("Str")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Lexer")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Lexer")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Lexer")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Lexer")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Lexer")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Token")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Str")
+DEBUG: parse_base_type token: Identifier("Lexer")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Lexer")
+DEBUG: parse_base_type token: Identifier("Token")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Token")
+DEBUG: Checking Program. Structs: 2, Enums: 0, Globals: 22
+DEBUG: Registering global: TokEOF
+DEBUG: Registering global: TokIdentifier
+DEBUG: Registering global: TokIntLit
+DEBUG: Registering global: TokStringLit
+DEBUG: Registering global: TokPlus
+DEBUG: Registering global: TokMinus
+DEBUG: Registering global: TokStar
+DEBUG: Registering global: TokSlash
+DEBUG: Registering global: TokEq
+DEBUG: Registering global: TokEqEq
+DEBUG: Registering global: TokBangEq
+DEBUG: Registering global: TokLt
+DEBUG: Registering global: TokGt
+DEBUG: Registering global: TokLParen
+DEBUG: Registering global: TokRParen
+DEBUG: Registering global: TokLBrace
+DEBUG: Registering global: TokRBrace
+DEBUG: Registering global: TokColon
+DEBUG: Registering global: TokSemiColon
+DEBUG: Registering global: TokComma
+DEBUG: Registering global: TokUnknown
+DEBUG: Registering global: TokOther
+DEBUG: Declaring TokEOF at depth 1
+DEBUG: Declaring TokIdentifier at depth 1
+DEBUG: Declaring TokIntLit at depth 1
+DEBUG: Declaring TokStringLit at depth 1
+DEBUG: Declaring TokPlus at depth 1
+DEBUG: Declaring TokMinus at depth 1
+DEBUG: Declaring TokStar at depth 1
+DEBUG: Declaring TokSlash at depth 1
+DEBUG: Declaring TokEq at depth 1
+DEBUG: Declaring TokEqEq at depth 1
+DEBUG: Declaring TokBangEq at depth 1
+DEBUG: Declaring TokLt at depth 1
+DEBUG: Declaring TokGt at depth 1
+DEBUG: Declaring TokLParen at depth 1
+DEBUG: Declaring TokRParen at depth 1
+DEBUG: Declaring TokLBrace at depth 1
+DEBUG: Declaring TokRBrace at depth 1
+DEBUG: Declaring TokColon at depth 1
+DEBUG: Declaring TokSemiColon at depth 1
+DEBUG: Declaring TokComma at depth 1
+DEBUG: Declaring TokUnknown at depth 1
+DEBUG: Declaring TokOther at depth 1
+DEBUG: Enter scope. New depth: 2
+DEBUG: Exit scope. New depth: 1
+DEBUG: Enter scope. New depth: 2
+DEBUG: Exit scope. New depth: 1
+DEBUG: Enter scope. New depth: 2
+DEBUG: Exit scope. New depth: 1
+DEBUG: Enter scope. New depth: 2
+DEBUG: Exit scope. New depth: 1
+DEBUG: Enter scope. New depth: 2
+DEBUG: Declaring condition at depth 2
+DEBUG: Declaring message at depth 2
+DEBUG: Checking Identifier: 'condition'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Checking Identifier: 'message'
+DEBUG: Exit scope. New depth: 2
+DEBUG: Exit scope. New depth: 1
+DEBUG: Enter scope. New depth: 2
+DEBUG: Declaring val at depth 2
+DEBUG: Declaring expected at depth 2
+DEBUG: Checking Identifier: 'val'
+DEBUG: Checking Identifier: 'expected'
+DEBUG: Declaring diff at depth 2
+DEBUG: Checking Identifier: 'diff'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Checking Identifier: 'diff'
+DEBUG: Exit scope. New depth: 2
+DEBUG: Checking Identifier: 'diff'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Checking Identifier: 'expected'
+DEBUG: Checking Identifier: 'val'
+DEBUG: Exit scope. New depth: 2
+DEBUG: Exit scope. New depth: 1
+DEBUG: Enter scope. New depth: 2
+DEBUG: Exit scope. New depth: 1
+DEBUG: Enter scope. New depth: 2
+DEBUG: Declaring val at depth 2
+DEBUG: Checking Identifier: 'val'
+DEBUG: Exit scope. New depth: 1
+DEBUG: Enter scope. New depth: 2
+DEBUG: Declaring val at depth 2
+DEBUG: Checking Identifier: 'val'
+DEBUG: Exit scope. New depth: 1
+DEBUG: Enter scope. New depth: 2
+DEBUG: Declaring size at depth 2
+DEBUG: Checking Identifier: 'size'
+DEBUG: Declaring ptr at depth 2
+DEBUG: Checking Identifier: 'ptr'
+DEBUG: Exit scope. New depth: 1
+DEBUG: Enter scope. New depth: 2
+DEBUG: Declaring s at depth 2
+DEBUG: Declaring i at depth 2
+DEBUG: Checking Identifier: 's'
+DEBUG: Checking Identifier: 'i'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Checking Identifier: 'i'
+DEBUG: Exit scope. New depth: 2
+DEBUG: Checking Identifier: 'i'
+DEBUG: Exit scope. New depth: 1
+DEBUG: Enter scope. New depth: 2
+DEBUG: Declaring c at depth 2
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 4
+DEBUG: Exit scope. New depth: 3
+DEBUG: Exit scope. New depth: 2
+DEBUG: Exit scope. New depth: 1
+DEBUG: Enter scope. New depth: 2
+DEBUG: Declaring c at depth 2
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 4
+DEBUG: Exit scope. New depth: 3
+DEBUG: Exit scope. New depth: 2
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 4
+DEBUG: Exit scope. New depth: 3
+DEBUG: Exit scope. New depth: 2
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Exit scope. New depth: 2
+DEBUG: Exit scope. New depth: 1
+DEBUG: Enter scope. New depth: 2
+DEBUG: Declaring l at depth 2
+DEBUG: Declaring source at depth 2
+DEBUG: Checking Identifier: 'source'
+DEBUG: Checking Identifier: 'source'
+DEBUG: Exit scope. New depth: 1
+DEBUG: Enter scope. New depth: 2
+DEBUG: Declaring l at depth 2
+DEBUG: Enter scope. New depth: 3
+DEBUG: Exit scope. New depth: 2
+DEBUG: Exit scope. New depth: 1
+DEBUG: Enter scope. New depth: 2
+DEBUG: Declaring l at depth 2
+DEBUG: Checking Identifier: 'l'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Exit scope. New depth: 2
+DEBUG: Declaring p at depth 2
+DEBUG: Checking Identifier: 'p'
+DEBUG: Declaring c at depth 2
+DEBUG: Checking Identifier: 'p'
+DEBUG: Checking Identifier: 'c'
+DEBUG: Exit scope. New depth: 1
+DEBUG: Enter scope. New depth: 2
+DEBUG: Declaring l at depth 2
+DEBUG: Checking Identifier: 'l'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Exit scope. New depth: 2
+DEBUG: Exit scope. New depth: 1
+DEBUG: Enter scope. New depth: 2
+DEBUG: Declaring l at depth 2
+DEBUG: Declaring loop at depth 2
+DEBUG: Checking Identifier: 'loop'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Checking Identifier: 'l'
+DEBUG: Declaring c at depth 3
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 4
+DEBUG: Checking Identifier: 'l'
+DEBUG: Exit scope. New depth: 3
+DEBUG: Enter scope. New depth: 4
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 5
+DEBUG: Checking Identifier: 'l'
+DEBUG: Exit scope. New depth: 4
+DEBUG: Enter scope. New depth: 5
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 6
+DEBUG: Checking Identifier: 'l'
+DEBUG: Exit scope. New depth: 5
+DEBUG: Enter scope. New depth: 6
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 7
+DEBUG: Checking Identifier: 'l'
+DEBUG: Exit scope. New depth: 6
+DEBUG: Enter scope. New depth: 7
+DEBUG: Exit scope. New depth: 6
+DEBUG: Exit scope. New depth: 5
+DEBUG: Exit scope. New depth: 4
+DEBUG: Exit scope. New depth: 3
+DEBUG: Exit scope. New depth: 2
+DEBUG: Exit scope. New depth: 1
+DEBUG: Enter scope. New depth: 2
+DEBUG: Declaring l at depth 2
+DEBUG: Declaring t at depth 2
+DEBUG: Checking Identifier: 'l'
+DEBUG: Checking Identifier: 'l'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Checking Identifier: 'TokEOF'
+DEBUG: Exit scope. New depth: 2
+DEBUG: Declaring start at depth 2
+DEBUG: Checking Identifier: 'l'
+DEBUG: Declaring c at depth 2
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Checking Identifier: 'TokLParen'
+DEBUG: Checking Identifier: 'start'
+DEBUG: Exit scope. New depth: 2
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Checking Identifier: 'TokRParen'
+DEBUG: Checking Identifier: 'start'
+DEBUG: Exit scope. New depth: 2
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Checking Identifier: 'TokLBrace'
+DEBUG: Checking Identifier: 'start'
+DEBUG: Exit scope. New depth: 2
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Checking Identifier: 'TokRBrace'
+DEBUG: Checking Identifier: 'start'
+DEBUG: Exit scope. New depth: 2
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Checking Identifier: 'TokColon'
+DEBUG: Checking Identifier: 'start'
+DEBUG: Exit scope. New depth: 2
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Checking Identifier: 'TokSemiColon'
+DEBUG: Checking Identifier: 'start'
+DEBUG: Exit scope. New depth: 2
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Checking Identifier: 'TokComma'
+DEBUG: Checking Identifier: 'start'
+DEBUG: Exit scope. New depth: 2
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Checking Identifier: 'TokPlus'
+DEBUG: Checking Identifier: 'start'
+DEBUG: Exit scope. New depth: 2
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Checking Identifier: 'TokMinus'
+DEBUG: Checking Identifier: 'start'
+DEBUG: Exit scope. New depth: 2
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Checking Identifier: 'TokStar'
+DEBUG: Checking Identifier: 'start'
+DEBUG: Exit scope. New depth: 2
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Checking Identifier: 'TokSlash'
+DEBUG: Checking Identifier: 'start'
+DEBUG: Exit scope. New depth: 2
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Checking Identifier: 'l'
+DEBUG: Enter scope. New depth: 4
+DEBUG: Checking Identifier: 'l'
+DEBUG: Checking Identifier: 'TokEqEq'
+DEBUG: Checking Identifier: 'start'
+DEBUG: Exit scope. New depth: 3
+DEBUG: Enter scope. New depth: 4
+DEBUG: Checking Identifier: 'TokEq'
+DEBUG: Checking Identifier: 'start'
+DEBUG: Exit scope. New depth: 3
+DEBUG: Exit scope. New depth: 2
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Checking Identifier: 'l'
+DEBUG: Enter scope. New depth: 4
+DEBUG: Checking Identifier: 'l'
+DEBUG: Checking Identifier: 'TokBangEq'
+DEBUG: Checking Identifier: 'start'
+DEBUG: Exit scope. New depth: 3
+DEBUG: Exit scope. New depth: 2
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Checking Identifier: 'l'
+DEBUG: Enter scope. New depth: 4
+DEBUG: Checking Identifier: 'l'
+DEBUG: Exit scope. New depth: 3
+DEBUG: Checking Identifier: 'l'
+DEBUG: Enter scope. New depth: 4
+DEBUG: Checking Identifier: 'l'
+DEBUG: Checking Identifier: 'l'
+DEBUG: Enter scope. New depth: 5
+DEBUG: Checking Identifier: 'l'
+DEBUG: Exit scope. New depth: 4
+DEBUG: Exit scope. New depth: 3
+DEBUG: Checking Identifier: 'start'
+DEBUG: Declaring len at depth 3
+DEBUG: Checking Identifier: 'TokIdentifier'
+DEBUG: Checking Identifier: 'start'
+DEBUG: Checking Identifier: 'len'
+DEBUG: Exit scope. New depth: 2
+DEBUG: Checking Identifier: 'c'
+DEBUG: Enter scope. New depth: 3
+DEBUG: Checking Identifier: 'l'
+DEBUG: Enter scope. New depth: 4
+DEBUG: Checking Identifier: 'l'
+DEBUG: Exit scope. New depth: 3
+DEBUG: Checking Identifier: 'start'
+DEBUG: Declaring len at depth 3
+DEBUG: Checking Identifier: 'TokIntLit'
+DEBUG: Checking Identifier: 'start'
+DEBUG: Checking Identifier: 'len'
+DEBUG: Exit scope. New depth: 2
+DEBUG: Checking Identifier: 'TokUnknown'
+DEBUG: Checking Identifier: 'start'
+DEBUG: Exit scope. New depth: 1
+DEBUG: Enter scope. New depth: 2
+DEBUG: Checking Identifier: 'TokIdentifier'
+DEBUG: Checking Identifier: 'TokEOF'
+DEBUG: Declaring source at depth 2
+DEBUG: Declaring l_stack at depth 2
+DEBUG: Checking Identifier: 'l_stack'
+DEBUG: Declaring l_ref at depth 2
+DEBUG: Checking Identifier: 'l_ref'
+DEBUG: Checking Identifier: 'source'
+DEBUG: Checking Identifier: 'TokUnknown'
+DEBUG: Declaring t_stack at depth 2
+DEBUG: Checking Identifier: 't_stack'
+DEBUG: Declaring t at depth 2
+DEBUG: Checking Identifier: 'l_ref'
+DEBUG: Checking Identifier: 't'
+DEBUG: Checking Identifier: 'l_ref'
+DEBUG: Checking Identifier: 't'
+DEBUG: Checking Identifier: 'l_ref'
+DEBUG: Checking Identifier: 't'
+DEBUG: Checking Identifier: 'l_ref'
+DEBUG: Checking Identifier: 't'
+DEBUG: Exit scope. New depth: 1

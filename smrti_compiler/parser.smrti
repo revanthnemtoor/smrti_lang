@@ -1,0 +1,218 @@
+आयात "lib/prelude.smrti" ।
+आयात "smrti_compiler/token.smrti" ।
+आयात "smrti_compiler/lexer.smrti" ।
+आयात "smrti_compiler/ast.smrti" ।
+
+// ----------------------
+// Parser Struct
+// ----------------------
+sanrachana Parser {
+    lexer: Reference<Lexer>,
+    current: Token,
+    peek: Token
+}
+
+// ----------------------
+// Parser Methods
+// ----------------------
+
+sutra Parser_init(p: Reference<Parser>, l: Reference<Lexer>) {
+    p.lexer = l;
+    Lexer_next_token(l, &p.current);
+    Lexer_next_token(l, &p.peek);
+}
+
+sutra Parser_advance(p: Reference<Parser>) {
+    p.current = p.peek;
+    Lexer_next_token(p.lexer, &p.peek);
+}
+
+sutra Parser_eat(p: Reference<Parser>, type: Ank) {
+    yadi p.current.type == type {
+        Parser_advance(p);
+    } anyatha {
+        "Expected token type: " vada; type vada;
+        " but found: " vada; p.current.type vada;
+        " at line: " vada; p.current.line vada;
+        "\n" vada;
+        // In a real compiler we'd exit here.
+    }
+}
+
+// ----------------------
+// Node Allocation Helpers
+// ----------------------
+
+sutra new_expr(type: Ank) -> Reference<Expr> {
+    man e: Reference<Expr> = alloc_zero(8); // Expr struct is ~64 bytes (8 chunks)
+    e.type = type;
+    pratyaya e;
+}
+
+sutra new_stmt(type: Ank) -> Reference<Stmt> {
+    man s: Reference<Stmt> = alloc_zero(8); // Stmt struct is also ~64 bytes
+    s.type = type;
+    pratyaya s;
+}
+
+// ----------------------
+// Expression Parsing
+// ----------------------
+
+// ----------------------
+// Utils
+// ----------------------
+
+sutra atoi(s: Str) -> Ank {
+    man res: Ank = 0;
+    man i: Ank = 0;
+    man c: Ank = byte_read(s, i);
+    yavat c != 0 {
+        yadi c >= 48 {
+            yadi c <= 57 {
+                res = res * 10 + (c - 48);
+            }
+        }
+        i = i + 1;
+        c = byte_read(s, i);
+    }
+    pratyaya res;
+}
+
+// ----------------------
+// Expression Parsing (Recursive Descent + Precedence)
+// ----------------------
+
+sutra get_precedence(tok_type: Ank) -> Ank {
+    yadi tok_type == TokPlus { pratyaya 10; }
+    yadi tok_type == TokMinus { pratyaya 10; }
+    yadi tok_type == TokStar { pratyaya 20; }
+    yadi tok_type == TokSlash { pratyaya 20; }
+    yadi tok_type == TokEqEq { pratyaya 5; }
+    yadi tok_type == TokLt { pratyaya 5; }
+    yadi tok_type == TokGt { pratyaya 5; }
+    pratyaya 0;
+}
+
+sutra get_op(tok_type: Ank) -> Ank {
+    yadi tok_type == TokPlus { pratyaya OpAdd; }
+    yadi tok_type == TokMinus { pratyaya OpSub; }
+    yadi tok_type == TokStar { pratyaya OpMul; }
+    yadi tok_type == TokSlash { pratyaya OpDiv; }
+    yadi tok_type == TokEqEq { pratyaya OpEqEq; }
+    yadi tok_type == TokLt { pratyaya OpLt; }
+    yadi tok_type == TokGt { pratyaya OpGt; }
+    pratyaya 0;
+}
+
+sutra Parser_parse_primary(p: Reference<Parser>) -> Reference<Expr> {
+    yadi p.current.type == TokIdentifier {
+        man e: Reference<Expr> = new_expr(ExprIdentifier);
+        e.val_str = Lexer_copy_token_string(p.lexer, &p.current);
+        Parser_advance(p);
+        pratyaya e;
+    }
+    yadi p.current.type == TokIntLit {
+        man e: Reference<Expr> = new_expr(ExprNumber);
+        man s: Str = Lexer_copy_token_string(p.lexer, &p.current);
+        e.val_int = atoi(s);
+        Parser_advance(p);
+        pratyaya e;
+    }
+    yadi p.current.type == TokLParen {
+        Parser_advance(p);
+        man e: Reference<Expr> = Parser_parse_expression(p);
+        Parser_eat(p, TokRParen);
+        pratyaya e;
+    }
+    pratyaya 0;
+}
+
+sutra Parser_parse_expression_with_precedence(p: Reference<Parser>, min_prec: Ank) -> Reference<Expr> {
+    man left: Reference<Expr> = Parser_parse_primary(p);
+    
+    yavat 1 == 1 {
+        man prec: Ank = get_precedence(p.current.type);
+        yadi prec == 0 { break; } // Not an operator
+        yadi prec < min_prec {
+            break;
+        }
+        
+        man op_tok: Ank = p.current.type;
+        Parser_advance(p);
+        man right: Reference<Expr> = Parser_parse_expression_with_precedence(p, prec + 1);
+        
+        man node: Reference<Expr> = new_expr(ExprBinaryOp);
+        node.left = left;
+        node.right = right;
+        node.op = get_op(op_tok);
+        left = node;
+    }
+    
+    pratyaya left;
+}
+
+sutra Parser_parse_expression(p: Reference<Parser>) -> Reference<Expr> {
+    pratyaya Parser_parse_expression_with_precedence(p, 0);
+}
+
+// ----------------------
+// Statement Parsing
+// ----------------------
+
+sutra Parser_parse_statement(p: Reference<Parser>) -> Reference<Stmt> {
+    yadi p.current.type == TokIdentifier {
+        // Lookahead for assignment: ident = expr;
+        yadi p.peek.type == TokEq {
+            man name: Str = Lexer_copy_token_string(p.lexer, &p.current);
+            Parser_advance(p); // consume ident
+            Parser_advance(p); // consume =
+            
+            man val: Reference<Expr> = Parser_parse_expression(p);
+            Parser_eat(p, TokSemiColon);
+            
+            man s: Reference<Stmt> = new_stmt(StmtAssignment);
+            s.name = name;
+            s.expr = val;
+            pratyaya s;
+        }
+    }
+    
+    // Default to expr stmt
+    man e: Reference<Expr> = Parser_parse_expression(p);
+    yadi e != 0 {
+        Parser_eat(p, TokSemiColon);
+        man s: Reference<Stmt> = new_stmt(StmtExpr);
+        s.expr = e;
+        pratyaya s;
+    }
+
+    pratyaya 0;
+}
+
+// ----------------------
+// Program Parsing
+// ----------------------
+
+sutra Parser_parse_program(p: Reference<Parser>) -> Reference<Program> {
+    man prog: Reference<Program> = alloc_zero(2);
+    "Allocated program at: " vada; prog vada; "\n" vada;
+    man last_global: Reference<Stmt> = 0;
+    
+    yavat p.current.type != TokEOF {
+        man s: Reference<Stmt> = Parser_parse_statement(p);
+        yadi s != 0 {
+            yadi prog.globals == 0 {
+                prog.globals = s;
+            } anyatha {
+                last_global.next = s;
+            }
+            last_global = s;
+        } anyatha {
+            // Error or break if no statement parsed
+            break;
+        }
+    }
+    
+    pratyaya prog;
+}

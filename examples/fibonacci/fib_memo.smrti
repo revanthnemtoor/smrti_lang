@@ -1,0 +1,55 @@
+
+// Khanda (Array) allocation requires known size at compile time for now.
+// We declare global cache in Mukhyam and pass it.
+
+// Function takes 'cache' as Reference to Array
+sutra fib_memo(n: Ank, cache: khanda[Ank:100]-asya) -> Ank:
+    // Base Case
+    yadi n < 2 {
+        n pratyaya;
+    }
+    
+    // Check Cache (Smrti)
+    // Maryada (Bounds Check) happens automatically here.
+    // Sambandha (Auto-Deref Reference) happens here.
+    yadi cache[n] > 0 {
+        cache[n] pratyaya;
+    }
+    
+    // Calculate
+    man n1 = n - 1;
+    man n2 = n - 2;
+    man a = fib_memo(n1, cache); // Pass cache reference
+    man b = fib_memo(n2, cache); // Pass cache reference
+    man res = a + b;
+    
+    // Memoize
+    cache[n] = res;
+    
+    res pratyaya;
+iti
+
+sutra Mukhyam:
+    // Create Cache Array (Zero Initialized by default?)
+    // Need to ensure it is zero initialized or fill it.
+    // For now, assume global/stack arrays are zeroed or simple logic.
+    // Let's manually init if needed, but Stack allocation usually dirty.
+    // Actually, `man cache = [0, 0, ...]` syntax?
+    // Or `man cache: Khanda[Ank]:100;` then loop?
+    // Let's try explicit init for safety or rely on loop.
+    
+    // Allocate 100 integers initialized to -1
+    man cache: khanda[Ank:100] = [0-1; 100]; // Init to -1 (using 0-1 for compatibility)
+    
+    // Benchmark 40
+    "Calculating fib(40) with Smrti..." vada;
+    man res = fib_memo(40, cache-asya); // Take Address of Cache
+    res vada;
+    
+    // Benchmark 50 (Instant!)
+    // Note: Fib(50) overflows 64-bit signed int (max ~9e18)? 
+    // Fib(92) is max for i64. Fib(50) is ~12.5 billion. Fits easily.
+    "Calculating fib(50) with Smrti..." vada;
+    man res2 = fib_memo(50, cache-asya);
+    res2 vada;
+iti

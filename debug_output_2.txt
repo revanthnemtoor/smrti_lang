@@ -1,0 +1,4571 @@
+warning: unreachable pattern
+   --> src/lexer.rs:364:35
+    |
+349 |                     "pratyaya" => TokenType::KeywordPratyaya,
+    |                     ---------- matches all the relevant values
+...
+364 |                     "pratyagam" | "pratyaya" => TokenType::KeywordPratyaya,
+    |                                   ^^^^^^^^^^ no value can reach this
+    |
+    = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> src/parser.rs:740:26
+    |
+740 |                      let mut suffixed_expr = Expression::Suffixed {
+    |                          ----^^^^^^^^^^^^^
+    |                          |
+    |                          help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unreachable pattern
+    --> src/codegen.rs:2013:13
+     |
+1757 |             Expression::ArrayIndex { array, index } => {
+     |             --------------------------------------- matches all the relevant values
+...
+2013 |             Expression::ArrayIndex { array, index } => {
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ no value can reach this
+
+warning: unused variable: `typ`
+    --> src/codegen.rs:1254:47
+     |
+1254 |                 } else if let Some((location, typ, _)) = self.globals.get(name).cloned() {
+     |                                               ^^^ help: if this is intentional, prefix it with an underscore: `_typ`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `s`
+    --> src/codegen.rs:1740:30
+     |
+1740 |                  if let Some(s) = self.structs.get(name) {
+     |                              ^ help: if this is intentional, prefix it with an underscore: `_s`
+
+warning: unused variable: `typ`
+    --> src/codegen.rs:2036:44
+     |
+2036 |                     if let Some((location, typ, is_ref)) = self.symbol_table.get(name).cloned() {
+     |                                            ^^^ help: if this is intentional, prefix it with an underscore: `_typ`
+
+warning: `lang` (bin "lang") generated 6 warnings (run `cargo fix --bin "lang" -p lang` to apply 4 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running `target/debug/lang smrti_compiler/test_parser.smrti`
+Compiling file: smrti_compiler/test_parser.smrti
+--------------------------------
+DEBUG: Reading file: "/home/revanthnemtoor/Projects/lang/lib/prelude.smrti"
+Importing: lib/prelude.smrti
+DEBUG: parse_base_type token: TypeDashansh
+DEBUG: parse_base_type token: TypeDashansh
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Str")
+DEBUG: parse_base_type token: TypeDashansh
+DEBUG: parse_base_type token: TypeDashansh
+DEBUG: parse_base_type token: TypeDashansh
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeDashansh
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Str")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: Reading file: "/home/revanthnemtoor/Projects/lang/smrti_compiler/token.smrti"
+Importing: smrti_compiler/token.smrti
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: Reading file: "/home/revanthnemtoor/Projects/lang/smrti_compiler/lexer.smrti"
+Importing: smrti_compiler/lexer.smrti
+DEBUG: Reading file: "/home/revanthnemtoor/Projects/lang/lib/prelude.smrti"
+DEBUG: Reading file: "/home/revanthnemtoor/Projects/lang/smrti_compiler/token.smrti"
+DEBUG: parse_base_type token: Identifier("Str")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Lexer")
+DEBUG: parse_base_type token: Identifier("Str")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Lexer")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Lexer")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Lexer")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Lexer")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Lexer")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Token")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Lexer")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Token")
+DEBUG: parse_base_type token: Identifier("Str")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Str")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: Reading file: "/home/revanthnemtoor/Projects/lang/smrti_compiler/ast.smrti"
+Importing: smrti_compiler/ast.smrti
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Str")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Expr")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Expr")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("ExprList")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Expr")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("ExprList")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Str")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Expr")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Stmt")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Stmt")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Stmt")
+DEBUG: parse_base_type token: Identifier("Str")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Str")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("FuncArg")
+DEBUG: parse_base_type token: Identifier("Str")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("FuncArg")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Str")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Stmt")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Function")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Function")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Stmt")
+DEBUG: Reading file: "/home/revanthnemtoor/Projects/lang/smrti_compiler/parser.smrti"
+Importing: smrti_compiler/parser.smrti
+DEBUG: Reading file: "/home/revanthnemtoor/Projects/lang/lib/prelude.smrti"
+DEBUG: Reading file: "/home/revanthnemtoor/Projects/lang/smrti_compiler/token.smrti"
+DEBUG: Reading file: "/home/revanthnemtoor/Projects/lang/smrti_compiler/lexer.smrti"
+DEBUG: Reading file: "/home/revanthnemtoor/Projects/lang/smrti_compiler/ast.smrti"
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Lexer")
+DEBUG: parse_base_type token: Identifier("Token")
+DEBUG: parse_base_type token: Identifier("Token")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Parser")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Lexer")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Parser")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Parser")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Expr")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Expr")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Stmt")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Stmt")
+DEBUG: parse_base_type token: Identifier("Str")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Parser")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Expr")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Expr")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Expr")
+DEBUG: parse_base_type token: Identifier("Str")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Expr")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Parser")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Expr")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Expr")
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: TypeAnk
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Expr")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Expr")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Parser")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Expr")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Parser")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Stmt")
+DEBUG: parse_base_type token: Identifier("Str")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Expr")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Stmt")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Expr")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Stmt")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Parser")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Program")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Program")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Stmt")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Stmt")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Expr")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Stmt")
+DEBUG: parse_base_type token: Identifier("Str")
+DEBUG: parse_base_type token: Identifier("Lexer")
+DEBUG: parse_base_type token: Identifier("Parser")
+DEBUG: parse_base_type token: Identifier("Reference")
+DEBUG: parse_base_type token: Identifier("Program")
+DEBUG: Identifier condition has type Int
+DEBUG: Identifier message has type String
+DEBUG: Identifier val has type Float
+DEBUG: Identifier expected has type Float
+DEBUG: Identifier diff has type Float
+DEBUG: Identifier diff has type Float
+DEBUG: Identifier diff has type Float
+DEBUG: Identifier expected has type Float
+DEBUG: Identifier val has type Float
+DEBUG: Identifier val has type Int
+DEBUG: Identifier val has type Float
+DEBUG: Identifier size has type Int
+DEBUG: Identifier ptr has type Reference(Int)
+DEBUG: Identifier s has type String
+DEBUG: Identifier i has type Int
+DEBUG: Identifier i has type Int
+DEBUG: Identifier i has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier source has type String
+DEBUG: Identifier source has type String
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier p has type Int
+DEBUG: Identifier p has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier loop has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier c has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier c has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier c has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier c has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier c has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier start has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier start has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier start has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier start has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier start has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier start has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier start has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier start has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier start has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier start has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier start has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier start has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier start has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier start has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier start has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier start has type Int
+DEBUG: Identifier len has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier start has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier start has type Int
+DEBUG: Identifier len has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier start has type Int
+DEBUG: Identifier t has type Reference(Custom("Token"))
+DEBUG: Identifier length has type Int
+DEBUG: Identifier length has type Int
+DEBUG: Identifier length has type Int
+DEBUG: generate_array_index for array: Suffixed { expr: Identifier("buf"), vibhakti: Genitive }, want_address: false
+DEBUG: Identifier length has type Int
+DEBUG: Identifier i has type Int
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier t has type Reference(Custom("Token"))
+DEBUG: Identifier i has type Int
+DEBUG: Identifier res has type String
+DEBUG: Identifier i has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier i has type Int
+DEBUG: Identifier res has type String
+DEBUG: Identifier length has type Int
+DEBUG: Identifier res has type String
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier l has type Reference(Custom("Lexer"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier type has type Int
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier type has type Int
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier type has type Int
+DEBUG: Identifier e has type Reference(Custom("Expr"))
+DEBUG: Identifier type has type Int
+DEBUG: Identifier s has type Reference(Custom("Stmt"))
+DEBUG: Identifier s has type String
+DEBUG: Identifier i has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier res has type Int
+DEBUG: Identifier c has type Int
+DEBUG: Identifier i has type Int
+DEBUG: Identifier s has type String
+DEBUG: Identifier i has type Int
+DEBUG: Identifier res has type Int
+DEBUG: Identifier tok_type has type Int
+DEBUG: Identifier tok_type has type Int
+DEBUG: Identifier tok_type has type Int
+DEBUG: Identifier tok_type has type Int
+DEBUG: Identifier tok_type has type Int
+DEBUG: Identifier tok_type has type Int
+DEBUG: Identifier tok_type has type Int
+DEBUG: Identifier tok_type has type Int
+DEBUG: Identifier tok_type has type Int
+DEBUG: Identifier tok_type has type Int
+DEBUG: Identifier tok_type has type Int
+DEBUG: Identifier tok_type has type Int
+DEBUG: Identifier tok_type has type Int
+DEBUG: Identifier tok_type has type Int
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier e has type Reference(Custom("Expr"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier s has type String
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier e has type Reference(Custom("Expr"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier e has type Reference(Custom("Expr"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier min_prec has type Int
+DEBUG: Identifier prec has type Int
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier prec has type Int
+DEBUG: Identifier left has type Reference(Custom("Expr"))
+DEBUG: Identifier right has type Reference(Custom("Expr"))
+DEBUG: Identifier op_tok has type Int
+DEBUG: Identifier node has type Reference(Custom("Expr"))
+DEBUG: Identifier left has type Reference(Custom("Expr"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier name has type String
+DEBUG: Identifier val has type Reference(Custom("Expr"))
+DEBUG: Identifier s has type Reference(Custom("Stmt"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier e has type Reference(Custom("Expr"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier e has type Reference(Custom("Expr"))
+DEBUG: Identifier s has type Reference(Custom("Stmt"))
+DEBUG: Identifier prog has type Reference(Custom("Program"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier p has type Reference(Custom("Parser"))
+DEBUG: Identifier s has type Reference(Custom("Stmt"))
+DEBUG: Identifier prog has type Reference(Custom("Program"))
+DEBUG: Identifier s has type Reference(Custom("Stmt"))
+DEBUG: Identifier s has type Reference(Custom("Stmt"))
+DEBUG: Identifier s has type Reference(Custom("Stmt"))
+DEBUG: Identifier prog has type Reference(Custom("Program"))
+DEBUG: Identifier e has type Reference(Custom("Expr"))
+DEBUG: Identifier e has type Reference(Custom("Expr"))
+DEBUG: Identifier e has type Reference(Custom("Expr"))
+DEBUG: Identifier e has type Reference(Custom("Expr"))
+DEBUG: Identifier e has type Reference(Custom("Expr"))
+DEBUG: Identifier e has type Reference(Custom("Expr"))
+DEBUG: Identifier e has type Reference(Custom("Expr"))
+DEBUG: Identifier e has type Reference(Custom("Expr"))
+DEBUG: Identifier e has type Reference(Custom("Expr"))
+DEBUG: Identifier s has type Reference(Custom("Stmt"))
+DEBUG: Identifier s has type Reference(Custom("Stmt"))
+DEBUG: Identifier s has type Reference(Custom("Stmt"))
+DEBUG: Identifier s has type Reference(Custom("Stmt"))
+DEBUG: Identifier s has type Reference(Custom("Stmt"))
+DEBUG: Identifier s has type Reference(Custom("Stmt"))
+DEBUG: Identifier s has type Reference(Custom("Stmt"))
+DEBUG: Identifier s has type Reference(Custom("Stmt"))
+DEBUG: Identifier source has type String
+DEBUG: Identifier prog has type Reference(Custom("Program"))
+DEBUG: Identifier prog has type Reference(Custom("Program"))
+DEBUG: Identifier prog has type Reference(Custom("Program"))
+Generated Assembly:
+--------------------------------
+default rel
+section .data
+heap_ptr: dq 0
+msg_oob: db "Maryada Ullanghan! (OOB Error)", 10
+    align 16
+mask_abs: dq 0x7FFFFFFFFFFFFFFF, 0x7FFFFFFFFFFFFFFF
+float_1000000: dq 1000000.0
+    align 8
+TokEOF: dq 0
+TokIdentifier: dq 1
+TokIntLit: dq 2
+TokStringLit: dq 3
+TokPlus: dq 4
+TokMinus: dq 5
+TokStar: dq 6
+TokSlash: dq 7
+TokEq: dq 8
+TokEqEq: dq 9
+TokBangEq: dq 10
+TokLt: dq 11
+TokGt: dq 12
+TokLParen: dq 13
+TokRParen: dq 14
+TokLBrace: dq 15
+TokRBrace: dq 16
+TokColon: dq 17
+TokSemiColon: dq 18
+TokComma: dq 19
+TokUnknown: dq 30
+TokOther: dq 31
+ExprNumber: dq 1
+ExprFloat: dq 2
+ExprStringLit: dq 3
+ExprIdentifier: dq 4
+ExprBinaryOp: dq 5
+ExprFuncCall: dq 6
+ExprStructInit: dq 7
+ExprMemberAccess: dq 8
+ExprArrayInit: dq 9
+ExprArrayIndex: dq 10
+ExprRead: dq 11
+ExprSuffixed: dq 12
+StmtVarDecl: dq 1
+StmtAssignment: dq 2
+StmtExpr: dq 3
+StmtReturn: dq 4
+StmtIf: dq 5
+StmtWhile: dq 6
+StmtBlock: dq 7
+StmtBreak: dq 8
+StmtContinue: dq 9
+OpAdd: dq 1
+OpSub: dq 2
+OpMul: dq 3
+OpDiv: dq 4
+OpEqEq: dq 5
+OpNotEq: dq 6
+OpLt: dq 7
+OpGt: dq 8
+OpEq: dq 9
+TypeInt: dq 1
+TypeFloat: dq 2
+TypeString: dq 3
+TypeVoid: dq 4
+TypeCustom: dq 5
+TypeArray: dq 6
+TypeRef: dq 7
+section .text
+global _start
+
+; --- Buffer Helpers ---
+flush_buffer:
+    mov rax, [buffer_pos]
+    test rax, rax
+    jz .done
+    mov rdx, rax
+    mov rax, 1
+    mov rdi, 1
+    mov rsi, write_buffer
+    syscall
+    mov qword [buffer_pos], 0
+.done:
+    ret
+panic_oob:
+    call flush_buffer
+    mov rax, 1
+    mov rdi, 1
+    mov rsi, msg_oob
+    mov rdx, 31
+    syscall
+    mov rax, 60
+    mov rdi, 1
+    syscall
+buffer_write_string:
+    ; Arguments: RSI = Source Pointer, RDX = Length
+    ; Preserves registers
+    push rcx
+    push rsi
+    push rdi
+    push r11
+.loop:
+    cmp rdx, 0
+    je .done
+    mov rax, [buffer_pos]
+    cmp rax, 4096
+    jl .copy
+    push rdx
+    call flush_buffer
+    pop rdx
+    xor rax, rax
+.copy:
+    mov cl, [rsi]
+    mov [write_buffer + rax], cl
+    inc rax
+    mov [buffer_pos], rax
+    inc rsi
+    dec rdx
+    jmp .loop
+.done:
+    pop r11
+    pop rdi
+    pop rsi
+    pop rcx
+    ret
+
+buffer_write_int:
+    ; RSI = integer value
+    push rbp
+    mov rbp, rsp
+    sub rsp, 40
+    mov rax, rsi
+    lea rdi, [rbp - 1]
+    mov byte [rdi], 0
+    mov rcx, 10
+    test rax, rax
+    jns .itoa_start
+    neg rax
+    push rax
+    mov byte [rbp - 40], 45 ; '-'
+    lea rsi, [rbp - 40]
+    mov rdx, 1
+    call buffer_write_string
+    pop rax
+.itoa_start:
+    test rax, rax
+    jnz .loop
+    dec rdi
+    mov byte [rdi], 48
+    jmp .print
+.loop:
+    xor rdx, rdx
+    div rcx
+    add dl, 48
+    dec rdi
+    mov [rdi], dl
+    test rax, rax
+    jnz .loop
+.print:
+    mov rsi, rdi
+    ; Calculate Length
+    xor rdx, rdx
+.len_loop:
+    cmp byte [rdi + rdx], 0
+    je .call_write
+    inc rdx
+    jmp .len_loop
+.call_write:
+    call buffer_write_string
+    leave
+    ret
+
+buffer_write_float:
+    ; XMM0 = float value (bits in RAX if called from Sanskrit logic)
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+    movq [rbp-8], xmm0
+    ; Integer Part
+    cvttsd2si rsi, xmm0
+    call buffer_write_int
+    ; Dot
+    mov byte [rbp-16], 46 ; '.'
+    lea rsi, [rbp-16]
+    mov rdx, 1
+    call buffer_write_string
+    ; Fractional Part (6 digits)
+    movsd xmm0, [rbp-8]
+    andpd xmm0, [rel mask_abs]
+    cvttsd2si rax, xmm0
+    cvtsi2sd xmm1, rax
+    subsd xmm0, xmm1
+    mulsd xmm0, [rel float_1000000]
+    cvttsd2si rax, xmm0 ; RAX is fractional part (0-999999)
+    mov rcx, 100000
+.pad_loop_0:
+    cmp rcx, 1
+    jle .pad_done_0
+    cmp rax, rcx
+    jae .pad_done_0
+    push rax
+    push rcx
+    mov byte [rbp-16], 48 ; '0'
+    lea rsi, [rbp-16]
+    mov rdx, 1
+    call buffer_write_string
+    pop rcx
+    pop rax
+    push rax
+    mov rax, rcx
+    xor rdx, rdx
+    mov rdi, 10
+    div rdi
+    mov rcx, rax
+    pop rax
+    jmp .pad_loop_0
+.pad_done_0:
+    mov rsi, rax
+    call buffer_write_int
+    leave
+    ret
+; ----------------------
+PI:
+PI:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 32
+    movsd xmm0, [float_1]
+    movq rax, xmm0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+E:
+E:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 32
+    movsd xmm0, [float_2]
+    movq rax, xmm0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+TRUE:
+TRUE:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 32
+    mov rax, 1
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+FALSE:
+FALSE:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 32
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+assert:
+assert:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 48
+    mov r12, rdi
+    ; Arg message (rsi) -> Stack
+    mov [rbp - 40], rsi
+    ; Var Reference condition
+    mov rax, r12
+    cmp rax, 0
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_3
+    mov rax, str_4
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    ; Var Reference message
+    mov rax, [rbp - 40]
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    mov rax, 1
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_3:
+L_end_3:
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+assert_float:
+assert_float:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 64
+    ; Arg val (rdi) -> Stack
+    mov [rbp - 40], rdi
+    ; Arg expected (rsi) -> Stack
+    mov [rbp - 48], rsi
+    ; Var Reference val
+    mov rax, [rbp - 40]
+    push rax
+    ; Var Reference expected
+    mov rax, [rbp - 48]
+    movq xmm1, rax
+    pop rax
+    movq xmm0, rax
+    subsd xmm0, xmm1
+    movq rax, xmm0
+    mov [rbp - 56], rax
+    movsd xmm0, [float_6]
+    movq rax, xmm0
+    push rax
+    ; Var Reference diff
+    mov rax, [rbp - 56]
+    pop rbx
+    cmp rax, rbx
+    jge L_else_5
+    movsd xmm0, [float_7]
+    movq rax, xmm0
+    push rax
+    ; Var Reference diff
+    mov rax, [rbp - 56]
+    movq xmm1, rax
+    pop rax
+    movq xmm0, rax
+    subsd xmm0, xmm1
+    movq rax, xmm0
+    ; Assign diff = RAX
+    mov [rbp - 56], rax
+    jmp L_end_5
+L_else_5:
+L_end_5:
+    movsd xmm0, [float_9]
+    movq rax, xmm0
+    push rax
+    ; Var Reference diff
+    mov rax, [rbp - 56]
+    pop rbx
+    cmp rax, rbx
+    jle L_else_8
+    mov rax, str_10
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    mov rax, str_11
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    ; Var Reference expected
+    mov rax, [rbp - 48]
+    ; Print Float (Dashansh)
+    movq xmm0, rax
+    call buffer_write_float
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    mov rax, str_12
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    ; Var Reference val
+    mov rax, [rbp - 40]
+    ; Print Float (Dashansh)
+    movq xmm0, rax
+    call buffer_write_float
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    mov rax, 1
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_8:
+L_end_8:
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+print_newline:
+print_newline:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 32
+    mov rax, str_13
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+print_int:
+print_int:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 48
+    mov r13, rdi
+    ; Var Reference val
+    mov rax, r13
+    ; Print Int (Helper)
+    mov rsi, rax
+    call buffer_write_int
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+print_float:
+print_float:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 48
+    ; Arg val (rdi) -> Stack
+    mov [rbp - 40], rdi
+    ; Var Reference val
+    mov rax, [rbp - 40]
+    ; Print Float (Dashansh)
+    movq xmm0, rax
+    call buffer_write_float
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+alloc_zero:
+alloc_zero:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 48
+    mov r14, rdi
+    ; Var Reference size
+    mov rax, r14
+    shl rax, 3
+    push rax
+    ; Align heap_ptr to 32 bytes for AVX
+    mov rdi, [heap_ptr]
+    add rdi, 31
+    and rdi, -32
+    mov [heap_ptr], rdi
+    pop rax
+    add [heap_ptr], rax
+    mov rax, rdi
+    mov [rbp - 40], rax
+    ; Var Reference ptr
+    mov rax, [rbp - 40]
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+strlen:
+strlen:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 48
+    ; Arg s (rdi) -> Stack
+    mov [rbp - 40], rdi
+    mov rax, 0
+    mov [rbp - 48], rax
+L_loop_start_14:
+    ; Var Reference s
+    mov rax, [rbp - 40]
+    push rax
+    ; Var Reference i
+    mov rax, [rbp - 48]
+    mov rsi, rax
+    pop rdi
+    movzx rax, byte [rdi + rsi]
+    cmp rax, 0
+    setne al
+    movzx rax, al
+    cmp rax, 0
+    je L_loop_end_14
+    ; Var Reference i
+    mov rax, [rbp - 48]
+    add rax, 1
+    ; Assign i = RAX
+    mov [rbp - 48], rax
+    jmp L_loop_start_14
+L_loop_end_14:
+    ; Var Reference i
+    mov rax, [rbp - 48]
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+is_digit:
+is_digit:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 48
+    mov r15, rdi
+    ; Var Reference c
+    mov rax, r15
+    cmp rax, 48
+    setge al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_15
+    ; Var Reference c
+    mov rax, r15
+    cmp rax, 57
+    setle al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_16
+    mov rax, 1
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_16:
+L_end_16:
+    jmp L_end_15
+L_else_15:
+L_end_15:
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+is_alpha:
+is_alpha:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 48
+    ; Arg c (rdi) -> Stack
+    mov [rbp - 40], rdi
+    ; Var Reference c
+    mov rax, [rbp - 40]
+    cmp rax, 65
+    setge al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_17
+    ; Var Reference c
+    mov rax, [rbp - 40]
+    cmp rax, 90
+    setle al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_18
+    mov rax, 1
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_18:
+L_end_18:
+    jmp L_end_17
+L_else_17:
+L_end_17:
+    ; Var Reference c
+    mov rax, [rbp - 40]
+    cmp rax, 97
+    setge al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_19
+    ; Var Reference c
+    mov rax, [rbp - 40]
+    cmp rax, 122
+    setle al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_20
+    mov rax, 1
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_20:
+L_end_20:
+    jmp L_end_19
+L_else_19:
+L_end_19:
+    ; Var Reference c
+    mov rax, [rbp - 40]
+    cmp rax, 95
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_21
+    mov rax, 1
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_21:
+L_end_21:
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+Lexer_init:
+Lexer_init:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 48
+    ; Arg l (rdi) -> Stack
+    mov [rbp - 40], rdi
+    ; Arg source (rsi) -> Stack
+    mov [rbp - 48], rsi
+    ; Var Reference source
+    mov rax, [rbp - 48]
+    push rax
+    mov rdi, [rbp - 40]
+    pop rax
+    mov [rdi + 0], rax
+    ; Var Reference source
+    mov rdi, [rbp - 48]
+    call strlen
+    push rax
+    mov rdi, [rbp - 40]
+    pop rax
+    mov [rdi + 8], rax
+    mov rax, 0
+    push rax
+    mov rdi, [rbp - 40]
+    pop rax
+    mov [rdi + 16], rax
+    mov rax, 1
+    push rax
+    mov rdi, [rbp - 40]
+    pop rax
+    mov [rdi + 24], rax
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+Lexer_is_at_end:
+Lexer_is_at_end:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 48
+    ; Arg l (rdi) -> Stack
+    mov [rbp - 40], rdi
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.pos
+    add rax, 16
+    mov rax, [rax]
+    push rax
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.src_len
+    add rax, 8
+    mov rax, [rax]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    setge al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_22
+    mov rax, 1
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_22:
+L_end_22:
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+Lexer_advance:
+Lexer_advance:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 64
+    ; Arg l (rdi) -> Stack
+    mov [rbp - 40], rdi
+    ; Var Reference l
+    mov rdi, [rbp - 40]
+    call Lexer_is_at_end
+    cmp rax, 1
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_23
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_23:
+L_end_23:
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.pos
+    add rax, 16
+    mov rax, [rax]
+    mov [rbp - 48], rax
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.source
+    add rax, 0
+    mov rax, [rax]
+    push rax
+    ; Var Reference p
+    mov rax, [rbp - 48]
+    mov rsi, rax
+    pop rdi
+    movzx rax, byte [rdi + rsi]
+    mov [rbp - 56], rax
+    ; Var Reference p
+    mov rax, [rbp - 48]
+    add rax, 1
+    push rax
+    mov rdi, [rbp - 40]
+    pop rax
+    mov [rdi + 16], rax
+    ; Var Reference c
+    mov rax, [rbp - 56]
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+Lexer_peek:
+Lexer_peek:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 48
+    ; Arg l (rdi) -> Stack
+    mov [rbp - 40], rdi
+    ; Var Reference l
+    mov rdi, [rbp - 40]
+    call Lexer_is_at_end
+    cmp rax, 1
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_24
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_24:
+L_end_24:
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.source
+    add rax, 0
+    mov rax, [rax]
+    push rax
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.pos
+    add rax, 16
+    mov rax, [rax]
+    mov rsi, rax
+    pop rdi
+    movzx rax, byte [rdi + rsi]
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+Lexer_skip_whitespace:
+Lexer_skip_whitespace:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 64
+    ; Arg l (rdi) -> Stack
+    mov [rbp - 40], rdi
+    mov rax, 1
+    mov [rbp - 48], rax
+L_loop_start_25:
+    ; Var Reference loop
+    mov rax, [rbp - 48]
+    cmp rax, 1
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_loop_end_25
+    ; Var Reference l
+    mov rdi, [rbp - 40]
+    call Lexer_peek
+    mov [rbp - 56], rax
+    ; Var Reference c
+    mov rax, [rbp - 56]
+    cmp rax, 32
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_26
+    ; Var Reference l
+    mov rdi, [rbp - 40]
+    call Lexer_advance
+    jmp L_end_26
+L_else_26:
+    ; Var Reference c
+    mov rax, [rbp - 56]
+    cmp rax, 10
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_27
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.line
+    add rax, 24
+    mov rax, [rax]
+    add rax, 1
+    push rax
+    mov rdi, [rbp - 40]
+    pop rax
+    mov [rdi + 24], rax
+    ; Var Reference l
+    mov rdi, [rbp - 40]
+    call Lexer_advance
+    jmp L_end_27
+L_else_27:
+    ; Var Reference c
+    mov rax, [rbp - 56]
+    cmp rax, 13
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_28
+    ; Var Reference l
+    mov rdi, [rbp - 40]
+    call Lexer_advance
+    jmp L_end_28
+L_else_28:
+    ; Var Reference c
+    mov rax, [rbp - 56]
+    cmp rax, 9
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_29
+    ; Var Reference l
+    mov rdi, [rbp - 40]
+    call Lexer_advance
+    jmp L_end_29
+L_else_29:
+    mov rax, 0
+    ; Assign loop = RAX
+    mov [rbp - 48], rax
+L_end_29:
+L_end_28:
+L_end_27:
+L_end_26:
+    jmp L_loop_start_25
+L_loop_end_25:
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+Lexer_next_token:
+Lexer_next_token:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 80
+    ; Arg l (rdi) -> Stack
+    mov [rbp - 40], rdi
+    ; Arg t (rsi) -> Stack
+    mov [rbp - 48], rsi
+    ; Var Reference l
+    mov rdi, [rbp - 40]
+    call Lexer_skip_whitespace
+    ; Var Reference l
+    mov rdi, [rbp - 40]
+    call Lexer_is_at_end
+    cmp rax, 1
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_30
+    ; Global Var TokEOF
+    mov rax, [TokEOF]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 0], rax
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.line
+    add rax, 24
+    mov rax, [rax]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 8], rax
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.pos
+    add rax, 16
+    mov rax, [rax]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 16], rax
+    mov rax, 0
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 24], rax
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_30:
+L_end_30:
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.pos
+    add rax, 16
+    mov rax, [rax]
+    mov [rbp - 56], rax
+    ; Var Reference l
+    mov rdi, [rbp - 40]
+    call Lexer_advance
+    mov [rbp - 64], rax
+    ; Var Reference c
+    mov rax, [rbp - 64]
+    cmp rax, 40
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_31
+    ; Global Var TokLParen
+    mov rax, [TokLParen]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 0], rax
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.line
+    add rax, 24
+    mov rax, [rax]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 8], rax
+    ; Var Reference start
+    mov rax, [rbp - 56]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 16], rax
+    mov rax, 1
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 24], rax
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_31:
+L_end_31:
+    ; Var Reference c
+    mov rax, [rbp - 64]
+    cmp rax, 41
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_32
+    ; Global Var TokRParen
+    mov rax, [TokRParen]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 0], rax
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.line
+    add rax, 24
+    mov rax, [rax]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 8], rax
+    ; Var Reference start
+    mov rax, [rbp - 56]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 16], rax
+    mov rax, 1
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 24], rax
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_32:
+L_end_32:
+    ; Var Reference c
+    mov rax, [rbp - 64]
+    cmp rax, 123
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_33
+    ; Global Var TokLBrace
+    mov rax, [TokLBrace]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 0], rax
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.line
+    add rax, 24
+    mov rax, [rax]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 8], rax
+    ; Var Reference start
+    mov rax, [rbp - 56]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 16], rax
+    mov rax, 1
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 24], rax
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_33:
+L_end_33:
+    ; Var Reference c
+    mov rax, [rbp - 64]
+    cmp rax, 125
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_34
+    ; Global Var TokRBrace
+    mov rax, [TokRBrace]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 0], rax
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.line
+    add rax, 24
+    mov rax, [rax]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 8], rax
+    ; Var Reference start
+    mov rax, [rbp - 56]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 16], rax
+    mov rax, 1
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 24], rax
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_34:
+L_end_34:
+    ; Var Reference c
+    mov rax, [rbp - 64]
+    cmp rax, 58
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_35
+    ; Global Var TokColon
+    mov rax, [TokColon]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 0], rax
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.line
+    add rax, 24
+    mov rax, [rax]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 8], rax
+    ; Var Reference start
+    mov rax, [rbp - 56]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 16], rax
+    mov rax, 1
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 24], rax
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_35:
+L_end_35:
+    ; Var Reference c
+    mov rax, [rbp - 64]
+    cmp rax, 59
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_36
+    ; Global Var TokSemiColon
+    mov rax, [TokSemiColon]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 0], rax
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.line
+    add rax, 24
+    mov rax, [rax]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 8], rax
+    ; Var Reference start
+    mov rax, [rbp - 56]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 16], rax
+    mov rax, 1
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 24], rax
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_36:
+L_end_36:
+    ; Var Reference c
+    mov rax, [rbp - 64]
+    cmp rax, 44
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_37
+    ; Global Var TokComma
+    mov rax, [TokComma]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 0], rax
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.line
+    add rax, 24
+    mov rax, [rax]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 8], rax
+    ; Var Reference start
+    mov rax, [rbp - 56]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 16], rax
+    mov rax, 1
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 24], rax
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_37:
+L_end_37:
+    ; Var Reference c
+    mov rax, [rbp - 64]
+    cmp rax, 43
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_38
+    ; Global Var TokPlus
+    mov rax, [TokPlus]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 0], rax
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.line
+    add rax, 24
+    mov rax, [rax]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 8], rax
+    ; Var Reference start
+    mov rax, [rbp - 56]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 16], rax
+    mov rax, 1
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 24], rax
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_38:
+L_end_38:
+    ; Var Reference c
+    mov rax, [rbp - 64]
+    cmp rax, 45
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_39
+    ; Global Var TokMinus
+    mov rax, [TokMinus]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 0], rax
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.line
+    add rax, 24
+    mov rax, [rax]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 8], rax
+    ; Var Reference start
+    mov rax, [rbp - 56]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 16], rax
+    mov rax, 1
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 24], rax
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_39:
+L_end_39:
+    ; Var Reference c
+    mov rax, [rbp - 64]
+    cmp rax, 42
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_40
+    ; Global Var TokStar
+    mov rax, [TokStar]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 0], rax
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.line
+    add rax, 24
+    mov rax, [rax]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 8], rax
+    ; Var Reference start
+    mov rax, [rbp - 56]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 16], rax
+    mov rax, 1
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 24], rax
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_40:
+L_end_40:
+    ; Var Reference c
+    mov rax, [rbp - 64]
+    cmp rax, 47
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_41
+    ; Global Var TokSlash
+    mov rax, [TokSlash]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 0], rax
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.line
+    add rax, 24
+    mov rax, [rax]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 8], rax
+    ; Var Reference start
+    mov rax, [rbp - 56]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 16], rax
+    mov rax, 1
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 24], rax
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_41:
+L_end_41:
+    ; Var Reference c
+    mov rax, [rbp - 64]
+    cmp rax, 61
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_42
+    ; Var Reference l
+    mov rdi, [rbp - 40]
+    call Lexer_peek
+    cmp rax, 61
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_43
+    ; Var Reference l
+    mov rdi, [rbp - 40]
+    call Lexer_advance
+    ; Global Var TokEqEq
+    mov rax, [TokEqEq]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 0], rax
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.line
+    add rax, 24
+    mov rax, [rax]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 8], rax
+    ; Var Reference start
+    mov rax, [rbp - 56]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 16], rax
+    mov rax, 2
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 24], rax
+    jmp L_end_43
+L_else_43:
+    ; Global Var TokEq
+    mov rax, [TokEq]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 0], rax
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.line
+    add rax, 24
+    mov rax, [rax]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 8], rax
+    ; Var Reference start
+    mov rax, [rbp - 56]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 16], rax
+    mov rax, 1
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 24], rax
+L_end_43:
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_42:
+L_end_42:
+    ; Var Reference c
+    mov rax, [rbp - 64]
+    cmp rax, 33
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_44
+    ; Var Reference l
+    mov rdi, [rbp - 40]
+    call Lexer_peek
+    cmp rax, 61
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_45
+    ; Var Reference l
+    mov rdi, [rbp - 40]
+    call Lexer_advance
+    ; Global Var TokBangEq
+    mov rax, [TokBangEq]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 0], rax
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.line
+    add rax, 24
+    mov rax, [rax]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 8], rax
+    ; Var Reference start
+    mov rax, [rbp - 56]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 16], rax
+    mov rax, 2
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 24], rax
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_45:
+L_end_45:
+    jmp L_end_44
+L_else_44:
+L_end_44:
+    ; Var Reference c
+    mov rdi, [rbp - 64]
+    call is_alpha
+    cmp rax, 1
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_46
+L_loop_start_47:
+    ; Var Reference l
+    mov rdi, [rbp - 40]
+    call Lexer_peek
+    mov rdi, rax
+    call is_alpha
+    cmp rax, 1
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_loop_end_47
+    ; Var Reference l
+    mov rdi, [rbp - 40]
+    call Lexer_advance
+    jmp L_loop_start_47
+L_loop_end_47:
+L_loop_start_48:
+    ; Var Reference l
+    mov rdi, [rbp - 40]
+    call Lexer_peek
+    mov rdi, rax
+    call is_digit
+    cmp rax, 1
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_loop_end_48
+    ; Var Reference l
+    mov rdi, [rbp - 40]
+    call Lexer_advance
+L_loop_start_49:
+    ; Var Reference l
+    mov rdi, [rbp - 40]
+    call Lexer_peek
+    mov rdi, rax
+    call is_alpha
+    cmp rax, 1
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_loop_end_49
+    ; Var Reference l
+    mov rdi, [rbp - 40]
+    call Lexer_advance
+    jmp L_loop_start_49
+L_loop_end_49:
+    jmp L_loop_start_48
+L_loop_end_48:
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.pos
+    add rax, 16
+    mov rax, [rax]
+    push rax
+    ; Var Reference start
+    mov rax, [rbp - 56]
+    mov rbx, rax
+    pop rax
+    sub rax, rbx
+    mov [rbp - 72], rax
+    ; Global Var TokIdentifier
+    mov rax, [TokIdentifier]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 0], rax
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.line
+    add rax, 24
+    mov rax, [rax]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 8], rax
+    ; Var Reference start
+    mov rax, [rbp - 56]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 16], rax
+    ; Var Reference len
+    mov rax, [rbp - 72]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 24], rax
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_46:
+L_end_46:
+    ; Var Reference c
+    mov rdi, [rbp - 64]
+    call is_digit
+    cmp rax, 1
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_50
+L_loop_start_51:
+    ; Var Reference l
+    mov rdi, [rbp - 40]
+    call Lexer_peek
+    mov rdi, rax
+    call is_digit
+    cmp rax, 1
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_loop_end_51
+    ; Var Reference l
+    mov rdi, [rbp - 40]
+    call Lexer_advance
+    jmp L_loop_start_51
+L_loop_end_51:
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.pos
+    add rax, 16
+    mov rax, [rax]
+    push rax
+    ; Var Reference start
+    mov rax, [rbp - 56]
+    mov rbx, rax
+    pop rax
+    sub rax, rbx
+    mov [rbp - 72], rax
+    ; Global Var TokIntLit
+    mov rax, [TokIntLit]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 0], rax
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.line
+    add rax, 24
+    mov rax, [rax]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 8], rax
+    ; Var Reference start
+    mov rax, [rbp - 56]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 16], rax
+    ; Var Reference len
+    mov rax, [rbp - 72]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 24], rax
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_50:
+L_end_50:
+    ; Global Var TokUnknown
+    mov rax, [TokUnknown]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 0], rax
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.line
+    add rax, 24
+    mov rax, [rax]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 8], rax
+    ; Var Reference start
+    mov rax, [rbp - 56]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 16], rax
+    mov rax, 1
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 24], rax
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+Lexer_copy_token_string:
+Lexer_copy_token_string:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 96
+    ; Arg l (rdi) -> Stack
+    mov [rbp - 40], rdi
+    ; Arg t (rsi) -> Stack
+    mov [rbp - 48], rsi
+    ; Var Reference t
+    mov rax, [rbp - 48]
+    ; Access Parent.Token.len
+    add rax, 24
+    mov rax, [rax]
+    mov [rbp - 56], rax
+    ; Var Reference length
+    mov rax, [rbp - 56]
+    ; Var Reference length
+    mov rax, [rbp - 56]
+    push rax
+    mov rax, 8
+    mov rbx, rax
+    pop rax
+    cqo
+    idiv rbx
+    add rax, 2
+    mov rdi, rax
+    call alloc_zero
+    mov [rbp - 64], rax
+    mov rax, 0
+    push rax
+    ; Var Reference length
+    mov rax, [rbp - 56]
+    push rax
+    mov rax, [rbp - 64]
+    pop rcx
+    pop rbx
+    mov [rax + rbx * 8], rcx
+    lea rax, [rbp - 64]
+    push rax
+    mov rax, 1
+    pop rbx
+    lea rax, [rbx + rax * 8]
+    mov rax, [rax]
+    mov [rbp - 72], rax
+    mov rax, 0
+    mov [rbp - 80], rax
+L_loop_start_52:
+    ; Var Reference length
+    mov rax, [rbp - 56]
+    push rax
+    ; Var Reference i
+    mov rax, [rbp - 80]
+    pop rbx
+    cmp rax, rbx
+    jge L_loop_end_52
+    ; Var Reference l
+    mov rax, [rbp - 40]
+    ; Access Parent.Lexer.source
+    add rax, 0
+    mov rax, [rax]
+    push rax
+    ; Var Reference t
+    mov rax, [rbp - 48]
+    ; Access Parent.Token.start
+    add rax, 16
+    mov rax, [rax]
+    push rax
+    ; Var Reference i
+    mov rax, [rbp - 80]
+    pop rbx
+    add rax, rbx
+    mov rsi, rax
+    pop rdi
+    movzx rax, byte [rdi + rsi]
+    mov [rbp - 88], rax
+    ; Var Reference res
+    mov rax, [rbp - 72]
+    push rax
+    ; Var Reference i
+    mov rax, [rbp - 80]
+    push rax
+    ; Var Reference c
+    mov rax, [rbp - 88]
+    mov rdx, rax
+    pop rsi
+    pop rdi
+    mov [rdi + rsi], dl
+    ; Var Reference i
+    mov rax, [rbp - 80]
+    add rax, 1
+    ; Assign i = RAX
+    mov [rbp - 80], rax
+    jmp L_loop_start_52
+L_loop_end_52:
+    ; Var Reference res
+    mov rax, [rbp - 72]
+    push rax
+    ; Var Reference length
+    mov rax, [rbp - 56]
+    push rax
+    mov rax, 0
+    mov rdx, rax
+    pop rsi
+    pop rdi
+    mov [rdi + rsi], dl
+    ; Var Reference res
+    mov rax, [rbp - 72]
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+Parser_init:
+Parser_init:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 48
+    ; Arg p (rdi) -> Stack
+    mov [rbp - 40], rdi
+    ; Arg l (rsi) -> Stack
+    mov [rbp - 48], rsi
+    ; Var Reference l
+    mov rax, [rbp - 48]
+    push rax
+    mov rdi, [rbp - 40]
+    pop rax
+    mov [rdi + 0], rax
+    ; Var Reference l
+    mov rax, [rbp - 48]
+    push rax
+    mov rax, [rbp - 40]
+    ; Access Parent.Parser.current
+    add rax, 8
+    mov rsi, rax
+    pop rdi
+    call Lexer_next_token
+    ; Var Reference l
+    mov rax, [rbp - 48]
+    push rax
+    mov rax, [rbp - 40]
+    ; Access Parent.Parser.peek
+    add rax, 40
+    mov rsi, rax
+    pop rdi
+    call Lexer_next_token
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+Parser_advance:
+Parser_advance:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 48
+    ; Arg p (rdi) -> Stack
+    mov [rbp - 40], rdi
+    ; Var Reference p
+    mov rax, [rbp - 40]
+    ; Access Parent.Parser.peek
+    add rax, 40
+    push rax
+    mov rdi, [rbp - 40]
+    pop rax
+    mov r10, [rax + 0]
+    mov [rdi + 0 + 8], r10
+    mov r10, [rax + 8]
+    mov [rdi + 8 + 8], r10
+    mov r10, [rax + 16]
+    mov [rdi + 16 + 8], r10
+    mov r10, [rax + 24]
+    mov [rdi + 24 + 8], r10
+    ; Var Reference p
+    mov rax, [rbp - 40]
+    ; Access Parent.Parser.lexer
+    add rax, 0
+    mov rax, [rax]
+    push rax
+    mov rax, [rbp - 40]
+    ; Access Parent.Parser.peek
+    add rax, 40
+    mov rsi, rax
+    pop rdi
+    call Lexer_next_token
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+Parser_eat:
+Parser_eat:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 48
+    ; Arg p (rdi) -> Stack
+    mov [rbp - 40], rdi
+    ; Arg type (rsi) -> Stack
+    mov [rbp - 48], rsi
+    ; Var Reference p
+    mov rax, [rbp - 40]
+    ; Access Parent.Parser.current
+    add rax, 8
+    ; Access Parent.Token.type
+    add rax, 0
+    mov rax, [rax]
+    push rax
+    ; Var Reference type
+    mov rax, [rbp - 48]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_53
+    ; Var Reference p
+    mov rdi, [rbp - 40]
+    call Parser_advance
+    jmp L_end_53
+L_else_53:
+    mov rax, str_54
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    ; Var Reference type
+    mov rax, [rbp - 48]
+    ; Print Int (Helper)
+    mov rsi, rax
+    call buffer_write_int
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    mov rax, str_55
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    ; Var Reference p
+    mov rax, [rbp - 40]
+    ; Access Parent.Parser.current
+    add rax, 8
+    ; Access Parent.Token.type
+    add rax, 0
+    mov rax, [rax]
+    ; Print Int (Helper)
+    mov rsi, rax
+    call buffer_write_int
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    mov rax, str_56
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    ; Var Reference p
+    mov rax, [rbp - 40]
+    ; Access Parent.Parser.current
+    add rax, 8
+    ; Access Parent.Token.line
+    add rax, 8
+    mov rax, [rax]
+    ; Print Int (Helper)
+    mov rsi, rax
+    call buffer_write_int
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    mov rax, str_57
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+L_end_53:
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+new_expr:
+new_expr:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 48
+    ; Arg type (rdi) -> Stack
+    mov [rbp - 40], rdi
+    mov rdi, 8
+    call alloc_zero
+    mov [rbp - 48], rax
+    ; Var Reference type
+    mov rax, [rbp - 40]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 0], rax
+    ; Var Reference e
+    mov rax, [rbp - 48]
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+new_stmt:
+new_stmt:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 48
+    ; Arg type (rdi) -> Stack
+    mov [rbp - 40], rdi
+    mov rdi, 8
+    call alloc_zero
+    mov [rbp - 48], rax
+    ; Var Reference type
+    mov rax, [rbp - 40]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 0], rax
+    ; Var Reference s
+    mov rax, [rbp - 48]
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+atoi:
+atoi:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 64
+    ; Arg s (rdi) -> Stack
+    mov [rbp - 40], rdi
+    mov rax, 0
+    mov [rbp - 48], rax
+    mov rax, 0
+    mov [rbp - 56], rax
+    ; Var Reference s
+    mov rax, [rbp - 40]
+    push rax
+    ; Var Reference i
+    mov rax, [rbp - 56]
+    mov rsi, rax
+    pop rdi
+    movzx rax, byte [rdi + rsi]
+    mov [rbp - 64], rax
+L_loop_start_58:
+    ; Var Reference c
+    mov rax, [rbp - 64]
+    cmp rax, 0
+    setne al
+    movzx rax, al
+    cmp rax, 0
+    je L_loop_end_58
+    ; Var Reference c
+    mov rax, [rbp - 64]
+    cmp rax, 48
+    setge al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_59
+    ; Var Reference c
+    mov rax, [rbp - 64]
+    cmp rax, 57
+    setle al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_60
+    ; Var Reference res
+    mov rax, [rbp - 48]
+    imul rax, 10
+    push rax
+    ; Var Reference c
+    mov rax, [rbp - 64]
+    sub rax, 48
+    pop rbx
+    add rax, rbx
+    ; Assign res = RAX
+    mov [rbp - 48], rax
+    jmp L_end_60
+L_else_60:
+L_end_60:
+    jmp L_end_59
+L_else_59:
+L_end_59:
+    ; Var Reference i
+    mov rax, [rbp - 56]
+    add rax, 1
+    ; Assign i = RAX
+    mov [rbp - 56], rax
+    ; Var Reference s
+    mov rax, [rbp - 40]
+    push rax
+    ; Var Reference i
+    mov rax, [rbp - 56]
+    mov rsi, rax
+    pop rdi
+    movzx rax, byte [rdi + rsi]
+    ; Assign c = RAX
+    mov [rbp - 64], rax
+    jmp L_loop_start_58
+L_loop_end_58:
+    ; Var Reference res
+    mov rax, [rbp - 48]
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+get_precedence:
+get_precedence:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 48
+    ; Arg tok_type (rdi) -> Stack
+    mov [rbp - 40], rdi
+    ; Var Reference tok_type
+    mov rax, [rbp - 40]
+    push rax
+    ; Global Var TokPlus
+    mov rax, [TokPlus]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_61
+    mov rax, 10
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_61:
+L_end_61:
+    ; Var Reference tok_type
+    mov rax, [rbp - 40]
+    push rax
+    ; Global Var TokMinus
+    mov rax, [TokMinus]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_62
+    mov rax, 10
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_62:
+L_end_62:
+    ; Var Reference tok_type
+    mov rax, [rbp - 40]
+    push rax
+    ; Global Var TokStar
+    mov rax, [TokStar]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_63
+    mov rax, 20
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_63:
+L_end_63:
+    ; Var Reference tok_type
+    mov rax, [rbp - 40]
+    push rax
+    ; Global Var TokSlash
+    mov rax, [TokSlash]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_64
+    mov rax, 20
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_64:
+L_end_64:
+    ; Var Reference tok_type
+    mov rax, [rbp - 40]
+    push rax
+    ; Global Var TokEqEq
+    mov rax, [TokEqEq]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_65
+    mov rax, 5
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_65:
+L_end_65:
+    ; Var Reference tok_type
+    mov rax, [rbp - 40]
+    push rax
+    ; Global Var TokLt
+    mov rax, [TokLt]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_66
+    mov rax, 5
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_66:
+L_end_66:
+    ; Var Reference tok_type
+    mov rax, [rbp - 40]
+    push rax
+    ; Global Var TokGt
+    mov rax, [TokGt]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_67
+    mov rax, 5
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_67:
+L_end_67:
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+get_op:
+get_op:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 48
+    ; Arg tok_type (rdi) -> Stack
+    mov [rbp - 40], rdi
+    ; Var Reference tok_type
+    mov rax, [rbp - 40]
+    push rax
+    ; Global Var TokPlus
+    mov rax, [TokPlus]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_68
+    ; Global Var OpAdd
+    mov rax, [OpAdd]
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_68:
+L_end_68:
+    ; Var Reference tok_type
+    mov rax, [rbp - 40]
+    push rax
+    ; Global Var TokMinus
+    mov rax, [TokMinus]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_69
+    ; Global Var OpSub
+    mov rax, [OpSub]
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_69:
+L_end_69:
+    ; Var Reference tok_type
+    mov rax, [rbp - 40]
+    push rax
+    ; Global Var TokStar
+    mov rax, [TokStar]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_70
+    ; Global Var OpMul
+    mov rax, [OpMul]
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_70:
+L_end_70:
+    ; Var Reference tok_type
+    mov rax, [rbp - 40]
+    push rax
+    ; Global Var TokSlash
+    mov rax, [TokSlash]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_71
+    ; Global Var OpDiv
+    mov rax, [OpDiv]
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_71:
+L_end_71:
+    ; Var Reference tok_type
+    mov rax, [rbp - 40]
+    push rax
+    ; Global Var TokEqEq
+    mov rax, [TokEqEq]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_72
+    ; Global Var OpEqEq
+    mov rax, [OpEqEq]
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_72:
+L_end_72:
+    ; Var Reference tok_type
+    mov rax, [rbp - 40]
+    push rax
+    ; Global Var TokLt
+    mov rax, [TokLt]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_73
+    ; Global Var OpLt
+    mov rax, [OpLt]
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_73:
+L_end_73:
+    ; Var Reference tok_type
+    mov rax, [rbp - 40]
+    push rax
+    ; Global Var TokGt
+    mov rax, [TokGt]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_74
+    ; Global Var OpGt
+    mov rax, [OpGt]
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_74:
+L_end_74:
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+Parser_parse_primary:
+Parser_parse_primary:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 80
+    ; Arg p (rdi) -> Stack
+    mov [rbp - 40], rdi
+    ; Var Reference p
+    mov rax, [rbp - 40]
+    ; Access Parent.Parser.current
+    add rax, 8
+    ; Access Parent.Token.type
+    add rax, 0
+    mov rax, [rax]
+    push rax
+    ; Global Var TokIdentifier
+    mov rax, [TokIdentifier]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_75
+    ; Global Var ExprIdentifier
+    mov rdi, [ExprIdentifier]
+    call new_expr
+    mov [rbp - 48], rax
+    ; Var Reference p
+    mov rax, [rbp - 40]
+    ; Access Parent.Parser.lexer
+    add rax, 0
+    mov rax, [rax]
+    push rax
+    mov rax, [rbp - 40]
+    ; Access Parent.Parser.current
+    add rax, 8
+    mov rsi, rax
+    pop rdi
+    call Lexer_copy_token_string
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 16], rax
+    ; Var Reference p
+    mov rdi, [rbp - 40]
+    call Parser_advance
+    ; Var Reference e
+    mov rax, [rbp - 48]
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_75:
+L_end_75:
+    ; Var Reference p
+    mov rax, [rbp - 40]
+    ; Access Parent.Parser.current
+    add rax, 8
+    ; Access Parent.Token.type
+    add rax, 0
+    mov rax, [rax]
+    push rax
+    ; Global Var TokIntLit
+    mov rax, [TokIntLit]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_76
+    ; Global Var ExprNumber
+    mov rdi, [ExprNumber]
+    call new_expr
+    mov [rbp - 48], rax
+    ; Var Reference p
+    mov rax, [rbp - 40]
+    ; Access Parent.Parser.lexer
+    add rax, 0
+    mov rax, [rax]
+    push rax
+    mov rax, [rbp - 40]
+    ; Access Parent.Parser.current
+    add rax, 8
+    mov rsi, rax
+    pop rdi
+    call Lexer_copy_token_string
+    mov [rbp - 56], rax
+    ; Var Reference s
+    mov rdi, [rbp - 56]
+    call atoi
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 8], rax
+    ; Var Reference p
+    mov rdi, [rbp - 40]
+    call Parser_advance
+    ; Var Reference e
+    mov rax, [rbp - 48]
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_76:
+L_end_76:
+    ; Var Reference p
+    mov rax, [rbp - 40]
+    ; Access Parent.Parser.current
+    add rax, 8
+    ; Access Parent.Token.type
+    add rax, 0
+    mov rax, [rax]
+    push rax
+    ; Global Var TokLParen
+    mov rax, [TokLParen]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_77
+    ; Var Reference p
+    mov rdi, [rbp - 40]
+    call Parser_advance
+    ; Var Reference p
+    mov rdi, [rbp - 40]
+    call Parser_parse_expression
+    mov [rbp - 48], rax
+    ; Var Reference p
+    mov rax, [rbp - 40]
+    push rax
+    ; Global Var TokRParen
+    mov rax, [TokRParen]
+    mov rsi, rax
+    pop rdi
+    call Parser_eat
+    ; Var Reference e
+    mov rax, [rbp - 48]
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_77:
+L_end_77:
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+Parser_parse_expression_with_precedence:
+Parser_parse_expression_with_precedence:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 96
+    ; Arg p (rdi) -> Stack
+    mov [rbp - 40], rdi
+    ; Arg min_prec (rsi) -> Stack
+    mov [rbp - 48], rsi
+    ; Var Reference p
+    mov rdi, [rbp - 40]
+    call Parser_parse_primary
+    mov [rbp - 56], rax
+L_loop_start_78:
+    mov rax, 1
+    cmp rax, 1
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_loop_end_78
+    ; Var Reference p
+    mov rax, [rbp - 40]
+    ; Access Parent.Parser.current
+    add rax, 8
+    ; Access Parent.Token.type
+    add rax, 0
+    mov rdi, [rax]
+    call get_precedence
+    mov [rbp - 64], rax
+    ; Var Reference min_prec
+    mov rax, [rbp - 48]
+    push rax
+    ; Var Reference prec
+    mov rax, [rbp - 64]
+    pop rbx
+    cmp rax, rbx
+    jge L_else_79
+    jmp L_loop_end_78
+L_else_79:
+L_end_79:
+    ; Var Reference p
+    mov rax, [rbp - 40]
+    ; Access Parent.Parser.current
+    add rax, 8
+    ; Access Parent.Token.type
+    add rax, 0
+    mov rax, [rax]
+    mov [rbp - 72], rax
+    ; Var Reference p
+    mov rdi, [rbp - 40]
+    call Parser_advance
+    ; Var Reference p
+    mov rax, [rbp - 40]
+    push rax
+    ; Var Reference prec
+    mov rsi, [rbp - 64]
+    add rsi, 1
+    pop rdi
+    call Parser_parse_expression_with_precedence
+    mov [rbp - 80], rax
+    ; Global Var ExprBinaryOp
+    mov rdi, [ExprBinaryOp]
+    call new_expr
+    mov [rbp - 88], rax
+    ; Var Reference left
+    mov rax, [rbp - 56]
+    push rax
+    mov rdi, [rbp - 88]
+    pop rax
+    mov [rdi + 24], rax
+    ; Var Reference right
+    mov rax, [rbp - 80]
+    push rax
+    mov rdi, [rbp - 88]
+    pop rax
+    mov [rdi + 32], rax
+    ; Var Reference op_tok
+    mov rdi, [rbp - 72]
+    call get_op
+    push rax
+    mov rdi, [rbp - 88]
+    pop rax
+    mov [rdi + 40], rax
+    ; Var Reference node
+    mov rax, [rbp - 88]
+    ; Assign left = RAX
+    push rax
+    mov rbx, [rbp - 56]
+    pop rax
+    mov [rbx], rax
+    jmp L_loop_start_78
+L_loop_end_78:
+    ; Var Reference left
+    mov rax, [rbp - 56]
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+Parser_parse_expression:
+Parser_parse_expression:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 48
+    ; Arg p (rdi) -> Stack
+    mov [rbp - 40], rdi
+    ; Var Reference p
+    mov rax, [rbp - 40]
+    push rax
+    mov rax, 0
+    mov rsi, rax
+    pop rdi
+    call Parser_parse_expression_with_precedence
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+Parser_parse_statement:
+Parser_parse_statement:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 80
+    ; Arg p (rdi) -> Stack
+    mov [rbp - 40], rdi
+    ; Var Reference p
+    mov rax, [rbp - 40]
+    ; Access Parent.Parser.current
+    add rax, 8
+    ; Access Parent.Token.type
+    add rax, 0
+    mov rax, [rax]
+    push rax
+    ; Global Var TokIdentifier
+    mov rax, [TokIdentifier]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_80
+    ; Var Reference p
+    mov rax, [rbp - 40]
+    ; Access Parent.Parser.peek
+    add rax, 40
+    ; Access Parent.Token.type
+    add rax, 0
+    mov rax, [rax]
+    push rax
+    ; Global Var TokEq
+    mov rax, [TokEq]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_81
+    ; Var Reference p
+    mov rax, [rbp - 40]
+    ; Access Parent.Parser.lexer
+    add rax, 0
+    mov rax, [rax]
+    push rax
+    mov rax, [rbp - 40]
+    ; Access Parent.Parser.current
+    add rax, 8
+    mov rsi, rax
+    pop rdi
+    call Lexer_copy_token_string
+    mov [rbp - 48], rax
+    ; Var Reference p
+    mov rdi, [rbp - 40]
+    call Parser_advance
+    ; Var Reference p
+    mov rdi, [rbp - 40]
+    call Parser_advance
+    ; Var Reference p
+    mov rdi, [rbp - 40]
+    call Parser_parse_expression
+    mov [rbp - 56], rax
+    ; Var Reference p
+    mov rax, [rbp - 40]
+    push rax
+    ; Global Var TokSemiColon
+    mov rax, [TokSemiColon]
+    mov rsi, rax
+    pop rdi
+    call Parser_eat
+    ; Global Var StmtAssignment
+    mov rdi, [StmtAssignment]
+    call new_stmt
+    mov [rbp - 64], rax
+    ; Var Reference name
+    mov rax, [rbp - 48]
+    push rax
+    mov rdi, [rbp - 64]
+    pop rax
+    mov [rdi + 8], rax
+    ; Var Reference val
+    mov rax, [rbp - 56]
+    push rax
+    mov rdi, [rbp - 64]
+    pop rax
+    mov [rdi + 16], rax
+    ; Var Reference s
+    mov rax, [rbp - 64]
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_81:
+L_end_81:
+    jmp L_end_80
+L_else_80:
+L_end_80:
+    ; Var Reference p
+    mov rdi, [rbp - 40]
+    call Parser_parse_expression
+    mov [rbp - 72], rax
+    ; Var Reference e
+    mov rax, [rbp - 72]
+    cmp rax, 0
+    setne al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_82
+    ; Var Reference p
+    mov rax, [rbp - 40]
+    push rax
+    ; Global Var TokSemiColon
+    mov rax, [TokSemiColon]
+    mov rsi, rax
+    pop rdi
+    call Parser_eat
+    ; Global Var StmtExpr
+    mov rdi, [StmtExpr]
+    call new_stmt
+    mov [rbp - 64], rax
+    ; Var Reference e
+    mov rax, [rbp - 72]
+    push rax
+    mov rdi, [rbp - 64]
+    pop rax
+    mov [rdi + 16], rax
+    ; Var Reference s
+    mov rax, [rbp - 64]
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_82:
+L_end_82:
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+Parser_parse_program:
+Parser_parse_program:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 64
+    ; Arg p (rdi) -> Stack
+    mov [rbp - 40], rdi
+    mov rdi, 2
+    call alloc_zero
+    mov [rbp - 48], rax
+    mov rax, str_83
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    ; Var Reference prog
+    mov rax, [rbp - 48]
+    ; Print Int (Helper)
+    mov rsi, rax
+    call buffer_write_int
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    mov rax, str_84
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    mov rax, 0
+    mov [rbp - 56], rax
+L_loop_start_85:
+    ; Var Reference p
+    mov rax, [rbp - 40]
+    ; Access Parent.Parser.current
+    add rax, 8
+    ; Access Parent.Token.type
+    add rax, 0
+    mov rax, [rax]
+    push rax
+    ; Global Var TokEOF
+    mov rax, [TokEOF]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    setne al
+    movzx rax, al
+    cmp rax, 0
+    je L_loop_end_85
+    ; Var Reference p
+    mov rdi, [rbp - 40]
+    call Parser_parse_statement
+    mov [rbp - 64], rax
+    ; Var Reference s
+    mov rax, [rbp - 64]
+    cmp rax, 0
+    setne al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_86
+    ; Var Reference prog
+    mov rax, [rbp - 48]
+    ; Access Parent.Program.globals
+    add rax, 8
+    mov rax, [rax]
+    cmp rax, 0
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_87
+    ; Var Reference s
+    mov rax, [rbp - 64]
+    push rax
+    mov rdi, [rbp - 48]
+    pop rax
+    mov [rdi + 8], rax
+    jmp L_end_87
+L_else_87:
+    ; Var Reference s
+    mov rax, [rbp - 64]
+    push rax
+    mov rdi, [rbp - 56]
+    pop rax
+    mov [rdi + 40], rax
+L_end_87:
+    ; Var Reference s
+    mov rax, [rbp - 64]
+    ; Assign last_global = RAX
+    push rax
+    mov rbx, [rbp - 56]
+    pop rax
+    mov [rbx], rax
+    jmp L_end_86
+L_else_86:
+    jmp L_loop_end_85
+L_end_86:
+    jmp L_loop_start_85
+L_loop_end_85:
+    ; Var Reference prog
+    mov rax, [rbp - 48]
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+debug_print_expr:
+debug_print_expr:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 48
+    ; Arg e (rdi) -> Stack
+    mov [rbp - 40], rdi
+    ; Var Reference e
+    mov rax, [rbp - 40]
+    cmp rax, 0
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_88
+    mov rax, str_89
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_88:
+L_end_88:
+    ; Var Reference e
+    mov rax, [rbp - 40]
+    ; Access Parent.Expr.type
+    add rax, 0
+    mov rax, [rax]
+    push rax
+    ; Global Var ExprNumber
+    mov rax, [ExprNumber]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_90
+    ; Var Reference e
+    mov rax, [rbp - 40]
+    ; Access Parent.Expr.val_int
+    add rax, 8
+    mov rax, [rax]
+    ; Print Int (Helper)
+    mov rsi, rax
+    call buffer_write_int
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    jmp L_end_90
+L_else_90:
+    ; Var Reference e
+    mov rax, [rbp - 40]
+    ; Access Parent.Expr.type
+    add rax, 0
+    mov rax, [rax]
+    push rax
+    ; Global Var ExprIdentifier
+    mov rax, [ExprIdentifier]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_91
+    ; Var Reference e
+    mov rax, [rbp - 40]
+    ; Access Parent.Expr.val_str
+    add rax, 16
+    mov rax, [rax]
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    jmp L_end_91
+L_else_91:
+    ; Var Reference e
+    mov rax, [rbp - 40]
+    ; Access Parent.Expr.type
+    add rax, 0
+    mov rax, [rax]
+    push rax
+    ; Global Var ExprBinaryOp
+    mov rax, [ExprBinaryOp]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_92
+    mov rax, str_93
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    ; Var Reference e
+    mov rax, [rbp - 40]
+    ; Access Parent.Expr.left
+    add rax, 24
+    mov rdi, [rax]
+    call debug_print_expr
+    mov rax, str_94
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    ; Var Reference e
+    mov rax, [rbp - 40]
+    ; Access Parent.Expr.op
+    add rax, 40
+    mov rax, [rax]
+    ; Print Int (Helper)
+    mov rsi, rax
+    call buffer_write_int
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    mov rax, str_95
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    ; Var Reference e
+    mov rax, [rbp - 40]
+    ; Access Parent.Expr.right
+    add rax, 32
+    mov rdi, [rax]
+    call debug_print_expr
+    mov rax, str_96
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    jmp L_end_92
+L_else_92:
+L_end_92:
+L_end_91:
+L_end_90:
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+debug_print_stmt:
+debug_print_stmt:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 48
+    ; Arg s (rdi) -> Stack
+    mov [rbp - 40], rdi
+    ; Var Reference s
+    mov rax, [rbp - 40]
+    cmp rax, 0
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_97
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_97:
+L_end_97:
+    ; Var Reference s
+    mov rax, [rbp - 40]
+    ; Access Parent.Stmt.type
+    add rax, 0
+    mov rax, [rax]
+    push rax
+    ; Global Var StmtAssignment
+    mov rax, [StmtAssignment]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_98
+    ; Var Reference s
+    mov rax, [rbp - 40]
+    ; Access Parent.Stmt.name
+    add rax, 8
+    mov rax, [rax]
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    mov rax, str_99
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    ; Var Reference s
+    mov rax, [rbp - 40]
+    ; Access Parent.Stmt.expr
+    add rax, 16
+    mov rdi, [rax]
+    call debug_print_expr
+    mov rax, str_100
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    jmp L_end_98
+L_else_98:
+    ; Var Reference s
+    mov rax, [rbp - 40]
+    ; Access Parent.Stmt.type
+    add rax, 0
+    mov rax, [rax]
+    push rax
+    ; Global Var StmtExpr
+    mov rax, [StmtExpr]
+    mov rbx, rax
+    pop rax
+    cmp rax, rbx
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_101
+    mov rax, str_102
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    ; Var Reference s
+    mov rax, [rbp - 40]
+    ; Access Parent.Stmt.expr
+    add rax, 16
+    mov rdi, [rax]
+    call debug_print_expr
+    mov rax, str_103
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    jmp L_end_101
+L_else_101:
+L_end_101:
+L_end_98:
+    ; Var Reference s
+    mov rax, [rbp - 40]
+    ; Access Parent.Stmt.next
+    add rax, 40
+    mov rax, [rax]
+    cmp rax, 0
+    setne al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_104
+    ; Var Reference s
+    mov rax, [rbp - 40]
+    ; Access Parent.Stmt.next
+    add rax, 40
+    mov rdi, [rax]
+    call debug_print_stmt
+    jmp L_end_104
+L_else_104:
+L_end_104:
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+Mukhyam:
+Mukhyam:
+    push rbp
+    mov rbp, rsp
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 160
+    mov rax, str_105
+    mov [rbp - 40], rax
+    mov rax, 0
+    mov [rbp - 72], rax
+    lea rax, [rbp - 72]
+    push rax
+    ; Var Reference source
+    mov rax, [rbp - 40]
+    mov rsi, rax
+    pop rdi
+    call Lexer_init
+    mov rax, 0
+    mov [rbp - 144], rax
+    lea rax, [rbp - 144]
+    push rax
+    lea rax, [rbp - 72]
+    mov rsi, rax
+    pop rdi
+    call Parser_init
+    mov rax, str_106
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    lea rax, [rbp - 144]
+    mov rdi, rax
+    call Parser_parse_program
+    mov [rbp - 152], rax
+    mov rax, str_107
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    ; Var Reference prog
+    mov rax, [rbp - 152]
+    ; Print Int (Helper)
+    mov rsi, rax
+    call buffer_write_int
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    mov rax, str_108
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    mov rax, str_109
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    ; Var Reference prog
+    mov rax, [rbp - 152]
+    cmp rax, 0
+    sete al
+    movzx rax, al
+    cmp rax, 0
+    je L_else_110
+    mov rax, str_111
+    ; Print String (Buffered)
+    mov rsi, rax
+    mov rdx, [rax - 8]
+    call buffer_write_string
+    ; Print Newline (Buffered)
+    push 10
+    mov rsi, rsp
+    mov rdx, 1
+    call buffer_write_string
+    add rsp, 8
+    mov rax, 0
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+L_else_110:
+L_end_110:
+    ; Var Reference prog
+    mov rax, [rbp - 152]
+    ; Access Parent.Program.globals
+    add rax, 8
+    mov rdi, [rax]
+    call debug_print_stmt
+    lea rsp, [rbp - 32]
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rbp
+    ret
+
+_start:
+    ; Initialize Heap (256MB)
+    mov rax, 9
+    mov rdi, 0
+    mov rsi, 16777216
+    mov rdx, 3
+    mov r10, 34
+    mov r8, -1
+    mov r9, 0
+    syscall
+    mov [heap_ptr], rax
+    call Mukhyam
+    call flush_buffer
+    mov rax, 60
+    xor rdi, rdi
+    syscall
+
+
+section .bss
+buffer_pos: resq 1
+write_buffer: resb 4096
+
+section .data
+    align 8
+str_4_len: dq 18
+str_4: db 65, 115, 115, 101, 114, 116, 105, 111, 110, 32, 70, 97, 105, 108, 101, 100, 58, 32, 0
+    align 8
+str_10_len: dq 23
+str_10: db 70, 108, 111, 97, 116, 32, 65, 115, 115, 101, 114, 116, 105, 111, 110, 32, 70, 97, 105, 108, 101, 100, 33, 0
+    align 8
+str_11_len: dq 10
+str_11: db 69, 120, 112, 101, 99, 116, 101, 100, 58, 32, 0
+    align 8
+str_12_len: dq 8
+str_12: db 65, 99, 116, 117, 97, 108, 58, 32, 0
+    align 8
+str_13_len: dq 1
+str_13: db 10, 0
+    align 8
+str_54_len: dq 21
+str_54: db 69, 120, 112, 101, 99, 116, 101, 100, 32, 116, 111, 107, 101, 110, 32, 116, 121, 112, 101, 58, 32, 0
+    align 8
+str_55_len: dq 12
+str_55: db 32, 98, 117, 116, 32, 102, 111, 117, 110, 100, 58, 32, 0
+    align 8
+str_56_len: dq 10
+str_56: db 32, 97, 116, 32, 108, 105, 110, 101, 58, 32, 0
+    align 8
+str_57_len: dq 1
+str_57: db 10, 0
+    align 8
+str_83_len: dq 22
+str_83: db 65, 108, 108, 111, 99, 97, 116, 101, 100, 32, 112, 114, 111, 103, 114, 97, 109, 32, 97, 116, 58, 32, 0
+    align 8
+str_84_len: dq 1
+str_84: db 10, 0
+    align 8
+str_89_len: dq 4
+str_89: db 110, 117, 108, 108, 0
+    align 8
+str_93_len: dq 1
+str_93: db 40, 0
+    align 8
+str_94_len: dq 4
+str_94: db 32, 79, 80, 58, 0
+    align 8
+str_95_len: dq 1
+str_95: db 32, 0
+    align 8
+str_96_len: dq 1
+str_96: db 41, 0
+    align 8
+str_99_len: dq 3
+str_99: db 32, 61, 32, 0
+    align 8
+str_100_len: dq 1
+str_100: db 10, 0
+    align 8
+str_102_len: dq 15
+str_102: db 69, 120, 112, 114, 83, 116, 97, 116, 101, 109, 101, 110, 116, 58, 32, 0
+    align 8
+str_103_len: dq 1
+str_103: db 10, 0
+    align 8
+str_105_len: dq 28
+str_105: db 120, 32, 61, 32, 49, 48, 32, 43, 32, 50, 48, 32, 42, 32, 51, 48, 59, 32, 121, 32, 61, 32, 120, 32, 43, 32, 53, 59, 0
+    align 8
+str_106_len: dq 19
+str_106: db 80, 97, 114, 115, 105, 110, 103, 32, 112, 114, 111, 103, 114, 97, 109, 46, 46, 46, 10, 0
+    align 8
+str_107_len: dq 17
+str_107: db 80, 114, 111, 103, 114, 97, 109, 32, 112, 111, 105, 110, 116, 101, 114, 58, 32, 0
+    align 8
+str_108_len: dq 1
+str_108: db 10, 0
+    align 8
+str_109_len: dq 26
+str_109: db 71, 101, 110, 101, 114, 97, 116, 101, 100, 32, 65, 83, 84, 32, 83, 116, 97, 116, 101, 109, 101, 110, 116, 115, 58, 10, 0
+    align 8
+str_111_len: dq 13
+str_111: db 78, 117, 108, 108, 32, 112, 114, 111, 103, 114, 97, 109, 33, 0
+    align 8
+float_1: dq 0x400921fb54411744 ; 3.1415926535
+    align 8
+float_2: dq 0x4005bf0a8b04919b ; 2.718281828
+    align 8
+float_6: dq 0x0 ; 0
+    align 8
+float_7: dq 0x0 ; 0
+    align 8
+float_9: dq 0x3f1a36e2eb1c432d ; 0.0001
+
+Written to out.asm

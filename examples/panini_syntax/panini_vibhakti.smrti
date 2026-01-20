@@ -1,0 +1,34 @@
+sutra pariksha(a, b):
+    a vada;
+    b vada;
+iti
+
+sutra Mukhyam:
+    man data = 10;
+    man config = 5;
+    
+    // Normal Order
+    "Normal: "-m vada;
+    data-m config-ena pariksha; // Expect: 10 5
+    vada "";
+    
+    // Swapped Order (Vibhakti Logic)
+    "Swapped: "-m vada;
+    config-ena data-m pariksha; // Expect: 10 5 (Because data is Accusative(0))
+    vada "";
+    
+    // Explicit Role Change
+    "Role change: "-m vada;
+    config-m data-ena pariksha; // Expect: 5 10
+    vada "";
+    
+    // Devanagari Test
+    man d = 100;
+    man w = 1;
+    "Devanagari: "-m vada;
+    d-म् w-एन pariksha; // Expect: 100 1
+    vada "";
+    
+    w-एन d-म् pariksha; // Expect: 100 1
+    vada "";
+iti

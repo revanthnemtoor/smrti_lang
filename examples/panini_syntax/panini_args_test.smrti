@@ -1,0 +1,20 @@
+// Test Large Arguments (System V ABI Stack Passing)
+
+sutra sum_eight(v1, v2, v3, v4, v5, v6, v7, v8):
+    "Summing 8 numbers: "-m vada;
+    v1 + v2 + v3 + v4 + v5 + v6 + v7 + v8 pratyaya;
+iti
+
+sutra Mukhyam:
+    man result = 0;
+    
+    // Call with 8 args
+    // Args 0-5: 1, 2, 3, 4, 5, 6 (Registers)
+    // Args 6-7: 7, 8 (Stack)
+    
+    // Using mixed syntax (Positional allowed by checker fallback)
+    result-aya 1 2 3 4 5 6 7 8 sum_eight;
+    
+    "Result (36): "-m vada;
+    result vada;
+iti

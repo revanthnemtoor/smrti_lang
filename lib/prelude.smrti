@@ -1,0 +1,73 @@
+
+// ----------------------------------------------------------------------------
+// Pranava (Prelude) - The Standard Library
+// ----------------------------------------------------------------------------
+
+// Constants (Ganita)
+sutra PI() -> Dashansh {
+    pratyaya 3.1415926535;
+}
+
+sutra E() -> Dashansh {
+    pratyaya 2.718281828;
+}
+
+sutra TRUE() -> Ank {
+    pratyaya 1;
+}
+
+sutra FALSE() -> Ank {
+    pratyaya 0;
+}
+
+// Logic / Assertions
+sutra assert(condition: Ank, message: Str) {
+    yadi condition == 0 {
+        "Assertion Failed: " vada; // print "Assertion Failed: "
+        message vada;              // print message
+        pratyaya 1;                // Exit with error (TODO: proper exit)
+    }
+}
+
+sutra assert_float(val: Dashansh, expected: Dashansh) {
+    man diff: Dashansh = val - expected;
+    yadi diff < 0.0 { diff = 0.0 - diff; }
+    
+    yadi diff > 0.0001 {
+        "Float Assertion Failed!" vada;
+        "Expected: " vada; expected vada;
+        "Actual: " vada; val vada;
+        pratyaya 1;
+    }
+}
+
+// I/O Helpers
+sutra print_newline() {
+    "\n" vada;
+}
+
+sutra print_int(val: Ank) {
+    val vada;
+}
+
+sutra print_float(val: Dashansh) {
+    val vada;
+}
+
+// Memory Helpers
+// Allocates size bytes and zeroes them out
+sutra alloc_zero(size: Ank) -> Reference {
+    man ptr: Reference = avyuha_navam(size); // size in 8-byte units
+    // TODO: explicit memset if needed, but mmap gives zeroed pages usually.
+    pratyaya ptr;
+}
+
+// String Helpers
+sutra strlen(s: Str) -> Ank {
+    man i: Ank = 0;
+    yavat byte_read(s, i) != 0 {
+         i = i + 1;
+    }
+    pratyaya i;
+}
+

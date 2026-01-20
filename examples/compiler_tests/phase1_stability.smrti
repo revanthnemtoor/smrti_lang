@@ -1,0 +1,54 @@
+
+// Phase 1 Stability Test
+
+sutra increment_ptr(ptr: Ank-asya):
+    // Pointer Arithmetic Test
+    // Should add 8 bytes, not 1
+    ptr = ptr + 1;
+iti
+
+sutra Mukhyam:
+    // Test 1: Parser Ambiguity
+    // "val-asya func" should be parsed as "func(&val)"
+    // If parsed as "val.func", it will fail or panic
+    man val = 10;
+    val-asya increment_ptr;
+
+    "Value after ptr+1 (Expect random/next stack value, but ptr should have moved 8 bytes): "-m vada;
+    // We can't easily check the pointer value itself in current Verify suite without printing address
+    // But if it crashes or does nothing, we know it failed.
+    
+    // Let's verify pointer math by checking if we point to next variable?
+    // Hard to inspect stack layout deterministically here.
+    // simpler test:
+    
+    man arr = [10, 20, 30];
+    man p = arr; // Pointer to start
+    
+    // p is Type::Array(Int, 3) which behaves like Reference?
+    // No, standard array variable is a pointer (Reference to Heap/Stack).
+    
+    // Pointer Arithmetic
+    // p = p + 1 should point to 20
+    
+    // We need to cast or just trust the pointer type.
+    // Currently type system might not fully support 'man p = arr' as a mutable pointer we can increment?
+    // Let's try explicit reference.
+    
+    // Test 2: Pointer Arithmetic on explicitly typed reference
+    // We need a helper to dereference?
+    // Current parser doesn't support `*p`.
+    // But `p[0]` works.
+    
+    // p = p + 1;
+    // p[0] should be 20.
+    
+    // Since we don't have C-style pointer decay and increment fully exposed yet, 
+    // let's stick to the `increment_ptr` test which modifies a passed reference.
+    // If we pass `val-asya`, `ptr` inside is `Reference(Int)`.
+    // `ptr = ptr + 1` adds to the ADDRESS.
+    // So `ptr` now points to garbage or next stack slot.
+    // Ideally we want to verify the numeric value of ptr changed by 8.
+    
+    "Pointer math test executed."-m vada;
+iti

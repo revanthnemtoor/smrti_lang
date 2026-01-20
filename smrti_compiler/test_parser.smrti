@@ -1,0 +1,61 @@
+आयात "lib/prelude.smrti" ।
+आयात "smrti_compiler/token.smrti" ।
+आयात "smrti_compiler/lexer.smrti" ।
+आयात "smrti_compiler/ast.smrti" ।
+आयात "smrti_compiler/parser.smrti" ।
+
+sutra debug_print_expr(e: Reference<Expr>) {
+    yadi e == 0 { "null" vada; pratyaya; }
+    yadi e.type == ExprNumber {
+        e.val_int vada;
+    } anyatha {
+        yadi e.type == ExprIdentifier {
+            e.val_str vada;
+        } anyatha {
+            yadi e.type == ExprBinaryOp {
+                "(" vada;
+                debug_print_expr(e.left);
+                " OP:" vada; e.op vada; " " vada;
+                debug_print_expr(e.right);
+                ")" vada;
+            }
+        }
+    }
+}
+
+sutra debug_print_stmt(s: Reference<Stmt>) {
+    yadi s == 0 { pratyaya; }
+    yadi s.type == StmtAssignment {
+        s.name vada; " = " vada;
+        debug_print_expr(s.expr);
+        "\n" vada;
+    } anyatha {
+        yadi s.type == StmtExpr {
+            "ExprStatement: " vada;
+            debug_print_expr(s.expr);
+            "\n" vada;
+        }
+    }
+    yadi s.next != 0 {
+        debug_print_stmt(s.next);
+    }
+}
+
+sutra Mukhyam() {
+    man source: Str = "x = 10 + 20 * 30; y = x + 5;";
+    // "Testing Parser with source: " vada; source vada; "\n" vada;
+    
+    man l: Lexer;
+    Lexer_init(&l, source);
+    
+    man p: Parser;
+    Parser_init(&p, &l);
+    
+    "Parsing program...\n" vada;
+    man prog: Reference<Program> = Parser_parse_program(&p);
+    "Program pointer: " vada; prog vada; "\n" vada;
+    
+    "Generated AST Statements:\n" vada;
+    yadi prog == 0 { "Null program!" vada; pratyaya; }
+    debug_print_stmt(prog.globals);
+}

@@ -1,0 +1,23 @@
+
+आयात "lib/prelude.skt" ।
+
+sutra Mukhyam() {
+    "Testing Prelude..." vada;
+    
+    // Test I/O Wrappers
+    print_int(12345);
+    print_newline();
+    
+    // Test Logic
+    assert(1, "This should not fail");
+    
+    // Test Constants (Function call syntax)
+    man pi_val: Dashansh = PI();
+    "PI is:" vada;
+    print_float(pi_val);
+    print_newline();
+    
+    assert_float(pi_val, 3.14159);
+    
+    "Prelude Test Success!" vada;
+}

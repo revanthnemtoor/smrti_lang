@@ -1,0 +1,97 @@
+// Smrti AST Definitions
+// ----------------------
+
+// Expression Types
+man ExprNumber: Ank = 1;
+man ExprFloat: Ank = 2;
+man ExprStringLit: Ank = 3;
+man ExprIdentifier: Ank = 4;
+man ExprBinaryOp: Ank = 5;
+man ExprFuncCall: Ank = 6;
+man ExprStructInit: Ank = 7;
+man ExprMemberAccess: Ank = 8;
+man ExprArrayInit: Ank = 9;
+man ExprArrayIndex: Ank = 10;
+man ExprRead: Ank = 11;
+man ExprSuffixed: Ank = 12;
+
+// Statement Types
+man StmtVarDecl: Ank = 1;
+man StmtAssignment: Ank = 2;
+man StmtExpr: Ank = 3;
+man StmtReturn: Ank = 4;
+man StmtIf: Ank = 5;
+man StmtWhile: Ank = 6;
+man StmtBlock: Ank = 7;
+man StmtBreak: Ank = 8;
+man StmtContinue: Ank = 9;
+
+// Binary Operators
+man OpAdd: Ank = 1;
+man OpSub: Ank = 2;
+man OpMul: Ank = 3;
+man OpDiv: Ank = 4;
+man OpEqEq: Ank = 5;
+man OpNotEq: Ank = 6;
+man OpLt: Ank = 7;
+man OpGt: Ank = 8;
+man OpEq: Ank = 9;
+
+// Data Types
+man TypeInt: Ank = 1;
+man TypeFloat: Ank = 2;
+man TypeString: Ank = 3;
+man TypeVoid: Ank = 4;
+man TypeCustom: Ank = 5;
+man TypeArray: Ank = 6;
+man TypeRef: Ank = 7;
+
+// ----------------------
+// AST Structures
+// ----------------------
+
+sanrachana Expr {
+    type: Ank,
+    val_int: Ank,
+    val_str: Str,
+    left: Reference<Expr>,
+    right: Reference<Expr>,
+    op: Ank,
+    args: Reference<ExprList>, // For function calls
+    vibhakti: Ank
+}
+
+sanrachana ExprList {
+    expr: Reference<Expr>,
+    next: Reference<ExprList>
+}
+
+sanrachana Stmt {
+    type: Ank,
+    name: Str,
+    expr: Reference<Expr>, // value for Assignment/VarDecl, condition for If/While
+    block: Reference<Stmt>, // then_branch or body
+    else_block: Reference<Stmt>,
+    next: Reference<Stmt> // Next statement in a block
+}
+
+sanrachana FuncArg {
+    name: Str,
+    type_kind: Ank,
+    type_name: Str,
+    next: Reference<FuncArg>
+}
+
+sanrachana Function {
+    name: Str,
+    args: Reference<FuncArg>,
+    ret_type_kind: Ank,
+    ret_type_name: Str,
+    body: Reference<Stmt>,
+    next: Reference<Function>
+}
+
+sanrachana Program {
+    functions: Reference<Function>,
+    globals: Reference<Stmt>
+}

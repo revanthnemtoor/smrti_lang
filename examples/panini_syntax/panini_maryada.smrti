@@ -1,0 +1,15 @@
+// Maryada (Array Bounds Check) Test
+
+sutra Mukhyam:
+    // Array of size 5
+    man arr = [10, 20, 30, 40, 50];
+    
+    "Accessing Index 2 (Safe): "-m vada;
+    arr[2] vada;
+    
+    "Accessing Index 5 (Unsafe - Bounds is 5, index 0-4): "-m vada;
+    // this should PANIC and exit
+    arr[5] vada;
+    
+    "This line should NOT print."-m vada;
+iti

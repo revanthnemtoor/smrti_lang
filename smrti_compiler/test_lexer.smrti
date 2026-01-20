@@ -1,0 +1,36 @@
+
+आयात "smrti_compiler/lexer.smrti" ।
+
+sutra Mukhyam() {
+    "Testing modular Lexer..." vada;
+    
+    // Check if Global Constants from token.smrti are visible
+    "Checking Globals:" vada;
+    TokIdentifier vada;
+    TokEOF vada;
+    
+    man source: Str = "x + y";
+    
+    man l_stack: Lexer = Lexer("", 0, 0, 0);
+    man l_ref: Reference<Lexer> = l_stack-asya;
+    Lexer_init(l_ref, source);
+    
+    man t_stack: Token = Token(TokUnknown, 0, 0, 0);
+    man t: Reference<Token> = t_stack-asya;
+    
+    Lexer_next_token(l_ref, t);
+    "Token 1 Type:" vada;
+    t.type vada; // Should be TokIdentifier (1)
+    
+    Lexer_next_token(l_ref, t);
+    "Token 2 Type:" vada;
+    t.type vada; // Should be TokPlus (4?)
+    
+    Lexer_next_token(l_ref, t);
+    "Token 3 Type:" vada;
+    t.type vada; // Should be TokIdentifier (1)
+    
+    Lexer_next_token(l_ref, t);
+    "Token 4 Type:" vada;
+    t.type vada; // Should be TokEOF (0)
+}

@@ -1,0 +1,34 @@
+// Full Vibhakti Verification
+// Function taking 4 positional arguments (0: Acc, 1: Instr, 2: Abl, 3: Loc)
+// Plus implicit Dative return.
+
+sutra process(obj, tool, source, loc):
+    "Obj (Acc): "-m vada;
+    obj vada;
+    "Tool (Instr): "-m vada;
+    tool vada;
+    "Source (Abl): "-m vada;
+    source vada;
+    "Loc (Loc): "-m vada;
+    loc vada;
+    
+    // Return sum
+    obj + tool + source + loc pratyaya;
+iti
+
+sutra Mukhyam:
+    man result = 0;
+    
+    // Call with random order
+    // Expected: process(10, 20, 30, 40)
+    // 10-m (Acc), 20-ena (Instr), 30-at (Abl), 40-su (Loc)
+    // result-aya (Dative Return)
+    
+    40-su 30-at 20-ena 10-m result-aya process;
+    
+    "Result (100): "-m vada;
+    result vada;
+    
+    // Test duplicate role error (Uncomment to test manually, but commented for automated run)
+    // 10-m 20-m process; 
+iti

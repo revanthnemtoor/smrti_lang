@@ -1,0 +1,17 @@
+सूत्र greet(name: string):
+    "Namaste "-म् वद।
+    name वद।
+    "!"-म् वद।
+इति
+
+सूत्र add(a: int, b: int):
+   man sum = a + b।
+   sum vada।
+iti
+
+सूत्र मुख्य:
+    "World" greet।
+    
+    "Adding 10 and 20:"-m vada।
+    10 20 add।
+इति

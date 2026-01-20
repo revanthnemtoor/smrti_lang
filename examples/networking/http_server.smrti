@@ -1,0 +1,67 @@
+
+sutra Mukhyam() {
+    vada "Starting Panini++ HTTP Server...";
+    vada_shuddhi();
+
+    // 1. Create Socket (AF_INET=2, SOCK_STREAM=1, 0)
+    man sockfd: Ank = net_socket(2, 1, 0);
+    vada "Socket created, FD:";
+    vada sockfd;
+    vada_shuddhi();
+
+    yadi sockfd < 0 {
+        vada "Failed to create socket";
+        vada_shuddhi();
+        pratyaya 1;
+    }
+
+    // 2. Set ReuseAddr (SO_REUSEADDR=2, SOL_SOCKET=1)
+    man optval: khanda[Ank:1] = [1; 1];
+    net_setsockopt(sockfd, 1, 2, optval-asya, 8);
+
+    // 3. Bind to Port 8080
+    // sockaddr_in { sin_family: 2, sin_port: 0x901f (8080 BE), sin_addr: 0, padding }
+    man addr: khanda[Ank:2] = [0; 2];
+    addr[0] = 2417950722; 
+    
+    man bind_ret: Ank = net_bind(sockfd, addr-asya, 16);
+    vada "Bind result:";
+    vada bind_ret;
+    vada_shuddhi();
+    
+    yadi bind_ret < 0 {
+        vada "Bind failed. Use 'kill -9' on old process or wait for TIME_WAIT.";
+        vada_shuddhi();
+        file_close(sockfd);
+        pratyaya 1;
+    }
+
+    // 4. Listen
+    net_listen(sockfd, 10);
+    vada "Listening on port 8080...";
+    vada_shuddhi();
+
+    // 5. Accept
+    vada "Waiting for connection... RUN 'curl localhost:8080' in another terminal!";
+    vada_shuddhi();
+    man client_fd: Ank = net_accept(sockfd, 0, 0);
+    vada "Connection Accepted! Client FD:";
+    vada client_fd;
+    vada_shuddhi();
+
+    // 5.5 Read Request (Consume the header)
+    man req_buf: khanda[Ank:128] = [0; 128];
+    file_read(client_fd, req_buf, 1024);
+    vada "Request Received.";
+    vada_shuddhi();
+
+    // 6. Send HTTP Response
+    man response: Str = "HTTP/1.1 200 OK\r\nContent-Length: 15\r\n\r\nHello Sanskrit!";
+    file_write(client_fd, response, 54);
+
+    // 7. Close and Exit
+    file_close(client_fd);
+    file_close(sockfd);
+    vada "Server shut down successfully.";
+    vada_shuddhi();
+}

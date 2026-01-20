@@ -1,0 +1,34 @@
+// Token Types (Constants)
+// ----------------------
+man TokEOF: Ank = 0;
+man TokIdentifier: Ank = 1;
+man TokIntLit: Ank = 2;
+man TokStringLit: Ank = 3;
+man TokPlus: Ank = 4;
+man TokMinus: Ank = 5;
+man TokStar: Ank = 6;
+man TokSlash: Ank = 7;
+man TokEq: Ank = 8;
+man TokEqEq: Ank = 9;
+man TokBangEq: Ank = 10;
+man TokLt: Ank = 11;
+man TokGt: Ank = 12;
+man TokLParen: Ank = 13;
+man TokRParen: Ank = 14;
+man TokLBrace: Ank = 15;
+man TokRBrace: Ank = 16;
+man TokColon: Ank = 17;
+man TokSemiColon: Ank = 18;
+man TokComma: Ank = 19;
+man TokUnknown: Ank = 30;
+man TokOther: Ank = 31;
+
+// ----------------------
+// Token Struct
+// ----------------------
+sanrachana Token {
+    type: Ank,
+    line: Ank,
+    start: Ank,
+    len: Ank
+}

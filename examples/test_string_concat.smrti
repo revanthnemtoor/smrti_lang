@@ -1,0 +1,23 @@
+sutra Mukhyam:
+    "String Concatenation Test:" vada;
+
+    man part1 = "Hello, ";
+    man part2 = "World!";
+
+    // Test Variable + Variable
+    man combined = part1 + part2;
+    combined vada;
+
+    // Test Literal + Literal
+    "Direct " + "Concat" vada;
+
+    // Test Variable + Literal (Chained?)
+    // Note: Our current parser handles binary ops left-associative.
+    // "Result: " + combined
+    man msg = "Result: " + combined;
+    msg vada;
+
+    // Test Chained
+    man chained = "A" + "B" + "C";
+    chained vada;
+iti

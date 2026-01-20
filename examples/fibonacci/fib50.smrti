@@ -1,0 +1,19 @@
+
+sutra fib(n: Ank) -> Ank:
+    yadi n < 2 {
+        n pratyaya;
+    }
+
+    man n1 = n - 1;
+    man n2 = n - 2;
+    // Standard Call Syntax for safety
+    man a = fib(n1);
+    man b = fib(n2);
+    a + b pratyaya;
+iti
+
+sutra Mukhyam:
+    // Call fib with 50
+    man res = fib(50);
+    res vada;
+iti

@@ -1,0 +1,23 @@
+// Sambandha (Reference) Test
+
+// Function takes a Reference to Int (Ank-asya)
+// We declare 'r' as 'Ank-asya' type explicitly.
+sutra inc_by_ref(r: Ank-asya):
+    // Auto-dereference 'r' to read value (10)
+    // Auto-dereference 'r' to assign (write) value
+    // r = r + 100
+    r = r + 100;
+iti
+
+sutra Mukhyam:
+    man val = 10;
+    
+    "Initial Value: "-m vada;
+    val vada;
+    
+    // Pass 'val' by reference using -asya
+    val-asya inc_by_ref;
+    
+    "Modified Value (Should be 110): "-m vada;
+    val vada;
+iti

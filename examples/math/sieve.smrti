@@ -1,0 +1,37 @@
+// Sieve of Eratosthenes (Maryada Stress Test)
+sutra Mukhyam:
+    man limit = 1000;
+    // Maryada: Large array allocation
+    man is_prime: khanda[Ank:1001] = [1; 1001];
+    
+    is_prime[0] = 0;
+    is_prime[1] = 0;
+    
+    man p = 2;
+    yavat p * p <= limit {
+        yadi is_prime[p] == 1 {
+            // Multiples of p are not prime
+            man i = p * p;
+            yavat i <= limit {
+                // Maryada: Fast indexing and bounds checks
+                is_prime[i] = 0;
+                i = i + p;
+            }
+        }
+        p = p + 1;
+    }
+    
+    "Primes up to 1000: "-m vada;
+    man count = 0;
+    man n = 2;
+    yavat n <= limit {
+        yadi is_prime[n] == 1 {
+            n vada;
+            count = count + 1;
+        }
+        n = n + 1;
+    }
+    
+    "Total Primes Found: "-m vada;
+    count vada;
+iti

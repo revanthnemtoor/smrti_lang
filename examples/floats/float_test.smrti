@@ -1,0 +1,46 @@
+sutra Mukhyam() {
+    vada "Testing Dashansh (Float) Support...";
+    
+    man a: Dashansh = 10.5;
+    man b: Dashansh = 2.5;
+    
+    vada "a:";
+    vada a;
+    vada "b:";
+    vada b;
+    
+    man sum: Dashansh = a + b;
+    vada "a + b (expected 13.0):";
+    vada sum;
+    
+    man diff: Dashansh = a - b;
+    vada "a - b (expected 8.0):";
+    vada diff;
+    
+    man prod: Dashansh = a * b;
+    vada "a * b (expected 26.25):";
+    vada prod;
+    
+    man quot: Dashansh = a / b;
+    vada "a / b (expected 4.2):";
+    vada quot;
+    
+    // Test promotion
+    man c: Ank = 10;
+    man promoted_sum: Dashansh = c + 0.5;
+    vada "10 + 0.5 (expected 10.5):";
+    vada promoted_sum;
+    
+    // Test negative
+    man neg: Dashansh = -3.14;
+    vada "Negative Float (expected -3.14):";
+    vada neg;
+    
+    // Test comparison
+    vada "Is 10.5 > 2.5? (expected 1):";
+    yadi a > b {
+        vada 1;
+    } anyatha {
+        vada 0;
+    }
+}
