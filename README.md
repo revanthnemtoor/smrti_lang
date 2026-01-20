@@ -1,4 +1,4 @@
-https://iridescent-daifuku-183c56.netlify.app/
+https://revanthnemtoor.github.io/smrti_docs.github.io/
 
 # Smrti Programming Language (स्मृति)
 
