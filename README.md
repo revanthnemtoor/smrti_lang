@@ -1,3 +1,5 @@
+https://iridescent-daifuku-183c56.netlify.app/
+
 # Smrti Programming Language (स्मृति)
 
 A statically-typed, compiled programming language based on Sanskrit vocabulary, targeting **x86_64 Linux** via NASM assembly. "Smrti" means "Memory" or "Remembrance", reflecting the language's focus on memory safety and precision.
