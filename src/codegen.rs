@@ -57,8 +57,17 @@ impl CodeGenerator {
             self.functions.insert(f.name.clone(), f.clone());
         }
 
-        for f in &program.functions {
-            self.functions.insert(f.name.clone(), f.clone());
+        // Collect items from namespaces
+        for ns in &program.namespaces {
+            for s in &ns.structs {
+                self.structs.insert(s.name.clone(), s.clone());
+            }
+            for e in &ns.enums {
+                self.enums.insert(e.name.clone(), e.clone());
+            }
+            for f in &ns.functions {
+                self.functions.insert(f.name.clone(), f.clone());
+            }
         }
 
         // --- Data Section (Globals) ---
@@ -116,6 +125,17 @@ impl CodeGenerator {
         self.emit("    mov rdi, 1");
         self.emit("    mov rsi, msg_oob");
         self.emit("    mov rdx, 31"); // Length of message (30 chars + newline)
+        self.emit("    syscall");
+        self.emit("    mov rax, 60");
+        self.emit("    mov rdi, 1");
+        self.emit("    syscall");
+
+        self.emit("panic_oom:");
+        self.emit("    call flush_buffer");
+        self.emit("    mov rax, 1");
+        self.emit("    mov rdi, 1");
+        self.emit("    mov rsi, msg_oom");
+        self.emit("    mov rdx, 25");
         self.emit("    syscall");
         self.emit("    mov rax, 60");
         self.emit("    mov rdi, 1");
@@ -265,6 +285,13 @@ impl CodeGenerator {
         // Generate functions
         for func in &program.functions {
             self.generate_function(func);
+        }
+
+        // Generate namespace functions
+        for ns in &program.namespaces {
+            for func in &ns.functions {
+                self.generate_function(func);
+            }
         }
 
         // Post-processing for _start if Mukhyam exists
@@ -1327,7 +1354,7 @@ impl CodeGenerator {
                             }
                         }
                     }
-                } else if let Some((location, typ, _)) = self.globals.get(name).cloned() {
+                } else if let Some((location, _typ, _)) = self.globals.get(name).cloned() {
                     // Check logic for Global Load
                      self.emit(&format!("    ; Global Var {}", name));
                      if let VarLocation::Global(label) = location {
@@ -1869,7 +1896,7 @@ impl CodeGenerator {
                 }
             },
             Expression::StructInit { name, fields } => {
-                 if let Some(s) = self.structs.get(name) {
+                 if let Some(_s) = self.structs.get(name) {
                     let size = fields.len() as i32 * 8;
                     self.current_offset += size;
                     let start_offset = self.current_offset;
@@ -1884,6 +1911,34 @@ impl CodeGenerator {
                 }
             },
             Expression::MemberAccess { object, member } => {
+                // Check if it's a Namespace access (Static Function Call)
+                // Actually function calls are Expression::FunctionCall
+                // But `Identifier` might be `Namespace.Member`?
+                // Lexer returns Dot token. Parser parses as MemberAccess.
+                // If `object` is Identifier(Namespace), and `member` is func.
+                // We need to resolve this.
+                // BUT `FunctionCall` parser sees `Identifier` then `(`.
+                // Does `parse_postfix` handle `Namespace.Func`? Yes, Dot.
+                // So `FunctionCall` logic might be complex.
+                // If it's a value (Struct static member?), we generate access.
+                // If it's just a namespace prefix for a function call, `FunctionCall` AST node logic handles it?
+                // No, `FunctionCall` has `name: String`.
+                // If syntax is `Math.sin(x)`, `parse_expression` parses `Math.sin` as `MemberAccess`.
+                // Then `(` ...
+                // Wait, `parse_expression` handles postfix.
+                // `parse_postfix` handles `Dot`.
+                // If `Dot` is followed by `(`, it parses as `EnumVariant` or `MemberAccess`?
+                // See `src/parser.rs`:
+                // If `Dot` then `Identifier`.
+                // If `(` follows identifier -> `EnumVariant`.
+                // Else `MemberAccess`.
+
+                // So `Math.sin(x)` is parsed as `EnumVariant { enum_name: "Math", variant_name: "sin" }`.
+                // Codegen treats `EnumVariant` as creating an enum.
+                // We need to change Parser or Codegen to support Namespace calls.
+                // Since `EnumVariant` structure is similar (Name, Member, Args), we can reuse it?
+                // In Codegen `Expression::EnumVariant`:
+                // Check if `enum_name` is a Namespace. If so, call function `Namespace_Variant`.
                 self.generate_member_access(object, member, false);
             },
             Expression::ArrayIndex { array, index } => {
@@ -2148,6 +2203,30 @@ impl CodeGenerator {
                 }
             },
             Expression::EnumVariant { enum_name, variant_name, args } => {
+                // Check if it's a Function Call in a Namespace?
+                // Mangle name: EnumName_VariantName
+                let mangled_name = format!("{}_{}", enum_name, variant_name);
+                if self.functions.contains_key(&mangled_name) {
+                     // It is a namespaced function call!
+                     // Delegate to FunctionCall logic
+                     // Construct FunctionCall Expression? No, just emit call logic.
+
+                     let registers = ["rdi", "rsi", "rdx", "rcx", "r8", "r9"];
+                     if args.len() > 6 { panic!("Too many arguments"); }
+
+                     for arg in args {
+                         self.generate_expression(arg);
+                         self.emit("    push rax");
+                     }
+
+                     for i in (0..args.len()).rev() {
+                         self.emit(&format!("    pop {}", registers[i]));
+                     }
+
+                     self.emit(&format!("    call {}", mangled_name));
+                     return;
+                }
+
                 self.has_heap_usage = true;
                 // Push args in reverse order
                 // Push args in reverse order
@@ -2216,72 +2295,7 @@ impl CodeGenerator {
                     self.emit(&format!("    lea rax, [rbp - {}]", start_offset));
                 }
             },
-            Expression::ArrayIndex { array, index } => {
-                // Bounds Check: Need semantic info about array size.
-                // For now, if it's a known fixed-size array in symbol table, we can check.
-                // If passed by reference, we might not know size unless we carry it.
-                // Prototype: Check if we can resolve the array name to get size.
-                let mut array_len = 0;
-                if let Expression::Identifier(name) = &**array {
-                    if let Some((_, typ, _)) = self.symbol_table.get(name) {
-                        if let Type::Array(_, len) = typ {
-                            array_len = *len;
-                        } else if let Type::Reference(inner) = typ {
-                            if let Type::Array(_, len) = &**inner {
-                                array_len = *len;
-                            }
-                        }
-                    }
-                }
 
-                self.generate_expression(index);
-                self.emit("    push rax");
-                
-                // Load Array Base Address
-                if let Expression::Identifier(name) = &**array {
-                    if let Some((location, typ, is_ref)) = self.symbol_table.get(name).cloned() {
-                        match location {
-                            VarLocation::Stack(offset) => {
-                                if is_ref || matches!(typ, Type::Reference(_) | Type::String) {
-                                    self.emit(&format!("    mov rax, [rbp - {}]", offset));
-                                } else {
-                                    self.emit(&format!("    lea rax, [rbp - {}]", offset));
-                                }
-                            }
-                            VarLocation::Register(reg) => {
-                                self.emit(&format!("    mov rax, {}", reg));
-                            },
-                            VarLocation::Global(label) => {
-                                self.emit(&format!("    lea rax, [{}]", label));
-                            }
-                        }
-                    } else {
-                        self.generate_expression(array);
-                    }
-                } else {
-                     self.generate_expression(array); // RAX = Array Base Address
-                }
-                self.emit("    pop rbx"); // RBX = Index
-                
-                if array_len > 0 {
-                    let label_oob = format!("L_oob_{}", self.label_counter);
-                    self.label_counter += 1;
-                    self.emit(&format!("    cmp rbx, {}", array_len));
-                    self.emit(&format!("    jae {}", label_oob));
-                    // Proceed
-                    self.emit("    mov rax, [rax + rbx * 8]");
-                    let label_ok = format!("L_ok_{}", self.label_counter);
-                    self.label_counter += 1;
-                    self.emit(&format!("    jmp {}", label_ok));
-                    
-                    self.emit(&format!("{}:", label_oob));
-                    self.emit("    call panic_oob");
-                    self.emit(&format!("{}:", label_ok));
-                } else {
-                    // Fallback to no check if size unknown (e.g. arbitrary expression array)
-                    self.emit("    mov rax, [rax + rbx * 8]");
-                }
-            },
             Expression::Dosha => {
                 self.emit("    mov rax, [global_error]");
             },

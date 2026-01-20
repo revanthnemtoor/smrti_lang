@@ -48,6 +48,7 @@ impl<'a> Parser<'a> {
         let mut structs = Vec::new();
         let mut enums = Vec::new();
         let mut globals = Vec::new();
+        let mut namespaces = Vec::new();
         
         while self.current_token.kind != TokenType::EndOfFile {
             match self.current_token.kind {
@@ -60,6 +61,15 @@ impl<'a> Parser<'a> {
                 TokenType::KeywordPrakar => {
                     enums.push(self.parse_enum_decl());
                 },
+                TokenType::KeywordKhanda => {
+                    // Check if array type or Namespace
+                    // "Khanda Name {" -> Namespace
+                    // "Khanda[" -> Array Type (Not top level usually)
+                    if self.peek_token() == Some(TokenType::LBracket) {
+                         panic!("Unexpected array type at top level");
+                    }
+                    namespaces.push(self.parse_namespace());
+                },
                 TokenType::KeywordImport => {
                     self.parse_import(&mut functions, &mut structs, &mut enums, &mut globals);
                 },
@@ -67,11 +77,57 @@ impl<'a> Parser<'a> {
                     globals.push(self.parse_var_decl());
                 },
                 _ => {
-                     panic!("Unexpected token at toplevel: {:?}. Expected 'Karma', 'Sanrachana', 'Prakar', 'Aayat', or 'Man'.", self.current_token.kind);
+                     panic!("Unexpected token at toplevel: {:?}. Expected 'Karma', 'Sanrachana', 'Prakar', 'Aayat', 'Khanda', or 'Man'.", self.current_token.kind);
                 }
             }
         }
-        Program { functions, structs, enums, globals }
+        Program { functions, structs, enums, globals, namespaces }
+    }
+
+    fn parse_namespace(&mut self) -> NamespaceDecl {
+        self.eat(TokenType::KeywordKhanda);
+        let name = match &self.current_token.kind {
+            TokenType::Identifier(s) => s.clone(),
+            _ => panic!("Expected namespace name"),
+        };
+        self.eat(TokenType::Identifier("".to_string()));
+
+        let mut functions = Vec::new();
+        let mut structs = Vec::new();
+        let mut enums = Vec::new();
+
+        let end_token = if self.current_token.kind == TokenType::KeywordArambh {
+            self.eat(TokenType::KeywordArambh);
+            TokenType::KeywordSamapt
+        } else {
+            self.eat(TokenType::LBrace);
+            TokenType::RBrace
+        };
+
+        while self.current_token.kind != end_token && self.current_token.kind != TokenType::EndOfFile {
+             match self.current_token.kind {
+                TokenType::KeywordKarma | TokenType::KeywordSutra => {
+                   let mut func = self.parse_function();
+                   // Mangle name: Namespace_Func
+                   func.name = format!("{}_{}", name, func.name);
+                   functions.push(func);
+                },
+                TokenType::KeywordSanrachana => {
+                    let mut s = self.parse_struct_decl();
+                    s.name = format!("{}_{}", name, s.name);
+                    structs.push(s);
+                },
+                TokenType::KeywordPrakar => {
+                    let mut e = self.parse_enum_decl();
+                    e.name = format!("{}_{}", name, e.name);
+                    enums.push(e);
+                },
+                _ => panic!("Only Functions, Structs, and Enums allowed in Namespace currently"),
+             }
+        }
+        self.eat(end_token);
+
+        NamespaceDecl { name, functions, structs, enums }
     }
 
     fn parse_import(&mut self, functions: &mut Vec<Function>, structs: &mut Vec<StructDecl>, enums: &mut Vec<EnumDecl>, globals: &mut Vec<Statement>) {
@@ -553,7 +609,7 @@ impl<'a> Parser<'a> {
 
                 // Lookahead to distinguish
                 let mut is_range_loop = false;
-                if let TokenType::Identifier(var_name) = &self.current_token.kind {
+                if let TokenType::Identifier(_var_name) = &self.current_token.kind {
                      if self.peek_token() == Some(TokenType::Colon) {
                          is_range_loop = true;
                      }
@@ -803,11 +859,69 @@ impl<'a> Parser<'a> {
                      self.eat(TokenType::Minus);
                      self.eat(TokenType::Vibhakti(case.clone()));
                      
-                     let mut suffixed_expr = Expression::Suffixed {
+                     let suffixed_expr = Expression::Suffixed {
                          expr: Box::new(lhs.clone()),
                          vibhakti: case.clone(),
                      };
                      
+                     // Transform Object-ena Method call
+                     if case == VibhaktiCase::Instrumental {
+                         // We are looking for the 'Verb' (Function) following the instrument.
+                         // Pattern 1: obj-ena func (Identifier)
+                         // Pattern 2: obj-ena Namespace.func (Identifier . Identifier)
+
+                         // Note: current_token is now the token AFTER Vibhakti (because we ate Vibhakti).
+                         // Wait, self.eat(Vibhakti) advances current_token.
+                         // So current_token IS the next token.
+
+                         if let TokenType::Identifier(name1) = self.current_token.kind.clone() {
+                             let peek = self.peek_token();
+                             if peek == Some(TokenType::Dot) {
+                                  // Namespace.Func pattern
+                                  self.eat(TokenType::Identifier("".to_string())); // Eat Namespace
+                                  self.eat(TokenType::Dot); // Eat Dot
+                                  if let TokenType::Identifier(name2) = self.current_token.kind.clone() {
+                                      self.eat(TokenType::Identifier("".to_string())); // Eat Func
+                                      let mangled_name = format!("{}_{}", name1, name2);
+                                      lhs = Expression::FunctionCall {
+                                          name: mangled_name,
+                                          args: vec![lhs],
+                                      };
+                                      continue;
+                                  } else {
+                                      panic!("Expected function name after dot in instrumental call");
+                                  }
+                             } else if peek == Some(TokenType::LParen) ||
+                                       peek == Some(TokenType::Semicolon) ||
+                                       peek == Some(TokenType::Purnaviram) ||
+                                       matches!(peek, Some(TokenType::Vibhakti(_))) ||
+                                       matches!(peek, Some(TokenType::KeywordIti)) {
+                                  // It is likely just a function call `func(obj-ena)` or `func` is the verb.
+                                  // But if peek is LParen, it's `func(...)`.
+                                  // Does `obj-ena func(...)` mean `func(obj, ...)`?
+                                  // Or does it mean `obj` is passed to `func`?
+                                  // Usually `obj-ena func` -> `func(obj)`.
+
+                                  self.eat(TokenType::Identifier("".to_string()));
+                                  lhs = Expression::FunctionCall {
+                                      name: name1,
+                                      args: vec![lhs],
+                                  };
+                                  continue;
+                             } else {
+                                  // Ambiguous case.
+                                  // If next token is another identifier? `obj-ena func1 func2`?
+                                  // We eagerly consume `func1` as the verb.
+                                  self.eat(TokenType::Identifier("".to_string()));
+                                  lhs = Expression::FunctionCall {
+                                      name: name1,
+                                      args: vec![lhs],
+                                  };
+                                  continue;
+                             }
+                         }
+                     }
+
                      if case == VibhaktiCase::Genitive {
                          let mut is_member = false;
                          if let TokenType::Identifier(_) = &self.current_token.kind {
@@ -1043,7 +1157,7 @@ impl<'a> Parser<'a> {
                      self.eat(TokenType::Minus);
                      self.eat(TokenType::Vibhakti(case.clone()));
                      
-                     let mut suffixed_expr = Expression::Suffixed {
+                     let suffixed_expr = Expression::Suffixed {
                          expr: Box::new(lhs.clone()),
                          vibhakti: case.clone(),
                      };
@@ -1197,6 +1311,17 @@ impl<'a> Parser<'a> {
                  let mut reordered_args = exprs;
                  reordered_args.extend(args);
                  return Expression::FunctionCall { name, args: reordered_args };
+            } else if let Expression::MemberAccess { object, member } = last {
+                 // Handle "Math.sq" as the Verb in SOV
+                 if let Expression::Identifier(ns) = *object {
+                     let mangled_name = format!("{}_{}", ns, member);
+                     return Expression::FunctionCall {
+                         name: mangled_name,
+                         args: exprs,
+                     };
+                 } else {
+                     panic!("Member access on non-identifier in SOV position");
+                 }
             } else {
                  if exprs.is_empty() {
                      return last;

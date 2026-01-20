@@ -362,7 +362,7 @@ impl<'a> Lexer<'a> {
                     "sanrachana" => TokenType::KeywordSanrachana,
                     "sandhi" => TokenType::KeywordSanrachana,
                     "struct" => TokenType::KeywordSanrachana,
-                    "pratyagam" | "pratyaya" => TokenType::KeywordPratyaya,
+                    "pratyagam" => TokenType::KeywordPratyaya,
                     
                     "import" => TokenType::KeywordImport,
                     

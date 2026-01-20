@@ -8,12 +8,21 @@ pub struct Program {
     pub structs: Vec<StructDecl>,
     pub enums: Vec<EnumDecl>,
     pub globals: Vec<Statement>,
+    pub namespaces: Vec<NamespaceDecl>,
 }
 
 #[derive(Debug, Clone)]
 pub struct StructDecl {
     pub name: String,
     pub fields: Vec<FuncArg>, // Reusing FuncArg (name: Type) as StructField
+}
+
+#[derive(Debug, Clone)]
+pub struct NamespaceDecl {
+    pub name: String,
+    pub functions: Vec<Function>,
+    pub structs: Vec<StructDecl>,
+    pub enums: Vec<EnumDecl>,
 }
 
 #[derive(Debug, Clone)]

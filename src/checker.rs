@@ -80,6 +80,16 @@ impl OwnershipChecker {
             self.enums.insert(e.name.clone(), e.clone());
         }
 
+        // Register Namespace contents
+        for ns in &program.namespaces {
+            for s in &ns.structs {
+                self.structs.insert(s.name.clone(), s.clone());
+            }
+            for e in &ns.enums {
+                self.enums.insert(e.name.clone(), e.clone());
+            }
+        }
+
         for global in &program.globals {
             if let Statement::VarDecl { name, typ, value } = global {
                 // Infer type for checker validation if needed?
@@ -105,8 +115,22 @@ impl OwnershipChecker {
             self.functions.insert(func.name.clone(), func.clone());
         }
 
+        // Register Namespace functions
+        for ns in &mut program.namespaces {
+             for func in &mut ns.functions {
+                 self.functions.insert(func.name.clone(), func.clone());
+             }
+        }
+
         for func in &mut program.functions {
             self.check_function(func);
+        }
+
+        // Check Namespace functions
+        for ns in &mut program.namespaces {
+             for func in &mut ns.functions {
+                 self.check_function(func);
+             }
         }
     }
 
@@ -738,6 +762,16 @@ impl OwnershipChecker {
                                  return f.typ.clone();
                              }
                          }
+                     }
+                 } else if let Type::Void = obj_type {
+                     // Maybe it's a Namespace Access (Static)?
+                     if let Expression::Identifier(ns_name) = &**object {
+                         // Check namespaces? We don't track them in Checker yet explicitly?
+                         // We track functions.
+                         // Checker assumes functions are global.
+                         // But if we have Namespace_Func, we can return type if we find it.
+                         // This part is tricky without a Namespace Table in Checker.
+                         // For now, return Void or Int?
                      }
                  }
                  Type::Void
