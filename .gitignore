@@ -1,0 +1,24 @@
+# Rust
+/target
+/Cargo.lock
+
+# Compiler Build Artifacts
+out.asm
+out.o
+hello_world
+out
+
+# Debug Logs
+debug_output.txt
+debug_tokens.txt
+
+# Generated Output Files
+*.ppm
+*.png
+test_file.txt
+
+# Editors
+.vscode/
+.idea/
+*.swp
+allocation_log.txt
